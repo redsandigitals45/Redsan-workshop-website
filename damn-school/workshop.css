@@ -943,20 +943,8 @@ body.damn-school-page {
   margin-bottom: 12px;
 }
 
-.ds-eyebrow::before {
-  content: "";
-  width: 18px;
-  height: 2px;
-  background: var(--ds-red);
-}
-
 .ds-sec-header.center .ds-eyebrow {
   justify-content: center;
-}
-
-.ds-sec-header.center .ds-eyebrow::before,
-.ws-tools-content-box .ds-eyebrow::before {
-  display: none;
 }
 
 .ds-sec-title {
