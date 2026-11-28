@@ -943,6 +943,11 @@ body.damn-school-page {
   margin-bottom: 12px;
 }
 
+.ds-eyebrow::before {
+  content: none !important;
+  display: none !important;
+}
+
 .ds-sec-header.center .ds-eyebrow {
   justify-content: center;
 }
