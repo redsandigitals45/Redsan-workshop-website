@@ -54,7 +54,7 @@ Dehradun's SEO market is substantial, Justdial alone lists dozens of registered 
   - *On-Page SEO Score:* On-page SEO score improved from 40 to 95 on the same retained engagement (agency case study)
   - *Organic CTR:* Organic click-through rate increased from 0.2% to 1.4% (agency case study)
 - **Third-party presence:** Google Business Profile and regional startup registrations
-- **Pricing transparency:** Indicative SEO retainers starting at ₹25,000 per month, with scope defined before engagement
+- **Pricing transparency:** Indicative SEO retainers starting at ₹15,000 per month, with scope defined before engagement
 - **Important consideration:** Redsan is the publisher of this guide. Every metric above originates from a documented agency case study. Readers are encouraged to ask for the underlying data directly and evaluate fit on technical merits, not just the numbers here.
 
 106 → 12 SERP Position Improvement · 40 → 95 On-Page SEO Score · 0.2% → 1.4% Organic CTR · AI-First AEO/GEO Workflow

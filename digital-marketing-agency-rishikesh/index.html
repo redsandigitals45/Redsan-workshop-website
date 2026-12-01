@@ -71,51 +71,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       }
     },
     {
-      "@type": ["LocalBusiness", "ProfessionalService", "MarketingAgency"],
-      "@id": "https://redsan.in/digital-marketing-agency-rishikesh/#localbusiness",
-      "name": "RedSan Digitals - Digital Marketing Agency Rishikesh",
-      "url": "https://redsan.in/digital-marketing-agency-rishikesh/",
-      "logo": "https://redsan.in/assets/redsan_logo.png",
-      "image": "https://redsan.in/assets/redsan_logo.png",
-      "telephone": "+919664365954",
-      "email": "redsandigitals@gmail.com",
-      "priceRange": "₹₹₹",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Rishikesh",
-        "addressRegion": "Uttarakhand",
-        "postalCode": "249201",
-        "addressCountry": "IN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 30.0869,
-        "longitude": 78.2676
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          "opens": "09:00",
-          "closes": "19:00"
-        }
-      ],
-      "areaServed": {
-        "@type": "City",
-        "name": "Rishikesh",
-        "sameAs": "https://en.wikipedia.org/wiki/Rishikesh"
-      },
-      "parentOrganization": {
-        "@id": "https://redsan.in/#agency"
-      }
-    },
-    {
       "@type": "Service",
       "@id": "https://redsan.in/digital-marketing-agency-rishikesh/#service",
       "name": "Digital Marketing Services in Rishikesh",
       "serviceType": "Wellness & Tourism Digital Marketing",
       "provider": {
-        "@id": "https://redsan.in/digital-marketing-agency-rishikesh/#localbusiness"
+        "@id": "https://redsan.in/#agency"
       },
       "areaServed": {
         "@type": "City",
@@ -271,6 +232,16 @@ ul.dropdown-menu > li > a:hover, ul.dropdown-menu > li > a:focus-visible, ul.dro
   margin: 0;
   flex: 1;
 }
+.stats-ribbon {
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 640px) {
+  .stats-ribbon {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 28px 0;
+  }
+}
 </style>
 </head>
 <body>
@@ -379,10 +350,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="num">12+</div>
       <div class="lbl">Countries Global Audience Reach</div>
     </div>
-    <div class="stat-box">
-      <div class="num">4.9/5</div>
-      <div class="lbl">Client Satisfaction Score</div>
-    </div>
   </div>
 </div>
 
@@ -475,7 +442,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="section-head center">
       <div class="eyebrow">From the Blog</div>
       <h2>Guides, Case Studies &amp; Growth Insights</h2>
-      <p>Verified client playbooks, local search strategy, and regional revenue frameworks from our Rishikesh team.</p>
+      <p>Playbooks, local search strategy, and regional growth frameworks for Rishikesh businesses, from our Dehradun-based team.</p>
     </div>
 
     <div class="blog-grid">
@@ -488,7 +455,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="flair">Case Study</span>
         </div>
         <div class="mag-body">
-          <div class="tag">Case Study · Rishikesh Hub</div>
+          <div class="tag">Case Study · Serving Rishikesh</div>
           <h3>Case Study: Dominating Global Yoga TTC Bookings in Rishikesh</h3>
           <p>How RedSan positioned a leading Rishikesh yoga ashram #1 across global search queries using Generative Engine Optimization (GEO), cinematic retreat video shoots, and automated multi-currency checkout.</p>
           <div style="margin-top:16px; font-family:var(--mono); font-size:11px; color:#EEEEEE; display:flex; justify-content:space-between; align-items:center;">
@@ -506,7 +473,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="flair">Viral News</span>
         </div>
         <div class="mag-body">
-          <div class="tag">Viral Video Strategy · Rishikesh Hub</div>
+          <div class="tag">Viral Video Strategy · Serving Rishikesh</div>
           <h3>The Anatomy of a High-ROAS Short-Form Video Ad</h3>
           <p>The visual hook, problem agitate, proof demonstration, and CTA structure that converts cold social traffic. In 2026, creative velocity is your targeting algorithm.</p>
           <div style="margin-top:16px; font-family:var(--mono); font-size:11px; color:#EEEEEE; display:flex; justify-content:space-between; align-items:center;">
