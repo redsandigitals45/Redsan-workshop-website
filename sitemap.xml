@@ -191,9 +191,33 @@
        ==================================================================== -->
   <url>
     <loc>https://redsan.in/blog/</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://redsan.in/blog/how-to-get-clients-coarp-framework/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://redsan.in/assets/how-to-get-clients-coarp-framework-redsan.webp</image:loc>
+      <image:title>How to Get Clients: 5 Ways With the COARP Framework</image:title>
+      <image:caption>COARP explains 5 ways to get clients: content, outreach, ads, referrals and partners, with real stories from a founder for students and freelancers.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://redsan.in/blog/is-mba-worth-it-without-skills/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://redsan.in/assets/is-mba-worth-it-without-skills-redsan.webp</image:loc>
+      <image:title>Is an MBA Worth It Without Skills? 3 Skills to Learn</image:title>
+      <image:caption>An MBA founder on why a degree alone is not enough, and the 3 skills MBA and college students should build: communication, data stories and AI marketing.</image:caption>
+    </image:image>
   </url>
 
   <url>
