@@ -4049,7 +4049,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     pointer-events: auto;
   }
   .mobile-banner-card {
-    display: block;
+    display: flex;
+    flex-direction: column;
     width: 100%;
     max-width: 380px;
     aspect-ratio: 6 / 7;
@@ -4060,14 +4061,155 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background: #0d0d11;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     text-decoration: none;
+    text-align: left;
   }
-  .mobile-banner-card img {
+  .mbn-stage {
+    position: relative;
+    width: 100%;
+    height: 47%;
+    flex: 0 0 auto;
+    overflow: hidden;
+    background: #111111;
+  }
+  .mbn-stage-bg {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
-    transform: scale(1.02);
+    object-position: center 45%;
     display: block;
+  }
+  .mbn-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(10, 10, 14, 0.88) 0%, rgba(10, 10, 14, 0.42) 38%, transparent 68%);
+    pointer-events: none;
+  }
+  .mbn-diag {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 36px;
+    z-index: 2;
+    display: block;
+    pointer-events: none;
+  }
+  .mbn-brand {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px 0;
+  }
+  .mbn-brand img {
+    width: 32px;
+    height: 29px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+  }
+  .mbn-brand-name {
+    font-family: var(--body);
+    font-size: 15.5px;
+    font-weight: 900;
+    color: #F8F8F8;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+  }
+  .mbn-brand-sub {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: rgba(248, 248, 248, 0.78);
+    line-height: 1.25;
+    margin-top: 2px;
+  }
+  .mbn-pass {
+    position: absolute;
+    left: 16px;
+    bottom: 8px;
+    z-index: 3;
+    background: #F8F8F8;
+    color: #111111;
+    border-radius: 13px;
+    padding: 8px 14px 9px;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
+  }
+  .mbn-pass-lbl {
+    font-family: var(--body);
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(17, 17, 17, 0.74);
+    line-height: 1.1;
+  }
+  .mbn-pass-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .mbn-pass-price {
+    font-family: var(--body);
+    font-size: 27px;
+    font-weight: 900;
+    color: #111111;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .mbn-pass-mrp {
+    font-family: var(--body);
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(17, 17, 17, 0.54);
+    text-decoration: line-through;
+  }
+  .mbn-body {
+    padding: 6px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    background: #0d0d11;
+  }
+  .mbn-title {
+    font-family: var(--body);
+    font-size: clamp(20px, 5.8vw, 23.5px);
+    font-weight: 800;
+    line-height: 1.12;
+    color: #F8F8F8;
+    margin: 2px 0 8px;
+    letter-spacing: -0.02em;
+  }
+  .mbn-title span {
+    color: #F00000;
+    display: block;
+  }
+  .mbn-copy {
+    font-family: var(--body);
+    font-size: clamp(11px, 3.2vw, 12.5px);
+    line-height: 1.35;
+    color: rgba(238, 238, 238, 0.78);
+    margin: 0 0 12px;
+  }
+  .mbn-cta {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 42px;
+    border-radius: 12px;
+    background: #F00000;
+    color: #F8F8F8;
+    font-family: var(--body);
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(240, 0, 0, 0.32);
   }
   .mobile-shirt-container .rah-shirt-caption {
     font-family: var(--mono);
@@ -7145,7 +7287,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="mobile-banner-stage">
         <a href="/damn-school/" class="mobile-banner-card" aria-label="Explore DAMN-SCHOOL 2-day live workshop">
-          <img src="assets/damn-school-mobile-banner.webp" alt="DAMN-SCHOOL 2-day live workshop in martech, AI and automation for ₹99" width="360" height="420" loading="lazy" decoding="async">
+          <div class="mbn-stage">
+            <img src="assets/damn-school-stage-art.webp" alt="DAMN-SCHOOL 2-day live workshop stage" class="mbn-stage-bg" width="1104" height="484" loading="lazy" decoding="async">
+            <div class="mbn-brand">
+              <img src="assets/damn-school-mark.webp" alt="DAMN-SCHOOL emblem" width="32" height="29" loading="lazy" decoding="async">
+              <div>
+                <div class="mbn-brand-name">DAMN-SCHOOL</div>
+                <div class="mbn-brand-sub">Digital, Automation, Marketing, Network</div>
+              </div>
+            </div>
+            <div class="mbn-pass">
+              <div class="mbn-pass-lbl">2-day cohort pass</div>
+              <div class="mbn-pass-row">
+                <span class="mbn-pass-price">₹99</span>
+                <span class="mbn-pass-mrp">₹10,000</span>
+              </div>
+            </div>
+            <svg class="mbn-diag" viewBox="0 0 360 36" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,0 360,36 0,36" fill="#0d0d11"/>
+              <line x1="0" y1="0.5" x2="360" y2="35.5" stroke="#F00000" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </div>
+          <div class="mbn-body">
+            <div class="mbn-title">
+              Build the Skills.<br>
+              Master the Systems.<br>
+              <span>Shape the Future.</span>
+            </div>
+            <p class="mbn-copy">2-day live workshop · 6 live projects · 10+ tools</p>
+            <div class="mbn-cta">Explore the Workshop →</div>
+          </div>
         </a>
       </div>
     </div>
@@ -10642,27 +10813,22 @@ if (scrollCue) {
   });
 }
 
-// Mobile: after ~2s of scrolling around the T-shirt card, fade out T-shirt and fade in DAMN-SCHOOL banner
+// Mobile: after ~2s of scrolling past hero, fade out T-shirt and keep DAMN-SCHOOL banner permanently
 (function initMobileShirtBannerSwap() {
   const mobileShirtBox = document.getElementById('mobileShirtContainer');
   if (!mobileShirtBox) return;
   let swapTimer = null;
+  let isPermanent = false;
 
   function checkMobileScroll() {
-    if (window.innerWidth > 880) return;
-    if (window.scrollY > 10) {
-      if (!mobileShirtBox.classList.contains('is-banner-active') && !swapTimer) {
-        swapTimer = setTimeout(() => {
-          mobileShirtBox.classList.add('is-banner-active');
-          swapTimer = null;
-        }, 2000);
-      }
-    } else {
-      if (swapTimer) {
-        clearTimeout(swapTimer);
+    if (isPermanent || window.innerWidth > 880) return;
+    if (window.scrollY > 10 && !swapTimer) {
+      swapTimer = setTimeout(() => {
+        mobileShirtBox.classList.add('is-banner-active');
+        isPermanent = true;
         swapTimer = null;
-      }
-      mobileShirtBox.classList.remove('is-banner-active');
+        window.removeEventListener('scroll', checkMobileScroll);
+      }, 2000);
     }
   }
 
