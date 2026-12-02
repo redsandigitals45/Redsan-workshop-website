@@ -2877,6 +2877,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     width:100%;
     height:100%;
     display:block;
+    z-index:4;
+    pointer-events:none;
   }
 
   /* corner brackets : surveyor / crosshair motif */
@@ -2886,7 +2888,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     height:26px;
     border:1.5px solid var(--rah-red);
     opacity:.7;
-    z-index:3;
+    z-index:7;
     pointer-events:none;
   }
   #redsan-attention-hero .rah-bracket.tl{ top:96px; left:24px; border-right:none; border-bottom:none; }
@@ -2909,7 +2911,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #redsan-attention-hero .rah-hud{
     position:absolute;
     top:96px; right:24px;
-    z-index:3;
+    z-index:7;
     text-align:right;
     font-family:'IBM Plex Mono',monospace;
     font-size:11px;
@@ -2932,7 +2934,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     bottom:80px;
     width:1px;
     background:var(--rah-line);
-    z-index:3;
+    z-index:7;
     pointer-events:none;
   }
   #redsan-attention-hero .rah-progress-fill{
@@ -2946,7 +2948,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #redsan-attention-hero .rah-panels{
     position:absolute;
     inset:0;
-    z-index:2;
+    z-index:6;
+    pointer-events:none;
   }
   #redsan-attention-hero .rah-panel{
     position:absolute;
@@ -2983,7 +2986,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     color: #ffffff !important;
     text-shadow: 0 2px 24px rgba(255, 255, 255, 0.3), 0 0 40px rgba(226, 35, 26, 0.15);
   }
-  #redsan-attention-hero .rah-h1 .rah-accent{ color:var(--rah-red); }
+  #redsan-attention-hero .rah-h1 .rah-accent{
+    position:relative;
+    z-index:1;
+    display:inline-block;
+    color:#F00000;
+    text-shadow:0 1px 2px rgba(17, 17, 17, 0.32);
+  }
+  #redsan-attention-hero .rah-h1 .rah-accent::before{
+    content:"";
+    position:absolute;
+    inset:-16% -10%;
+    z-index:-1;
+    pointer-events:none;
+    border-radius:999px;
+    background:radial-gradient(ellipse at center, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.34) 44%, rgba(255, 255, 255, 0) 76%);
+    filter:blur(12px);
+  }
   #redsan-attention-hero .rah-nowrap{
     white-space:nowrap;
     display:inline-block;
@@ -3055,13 +3074,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     position:absolute;
     right:3vw;
     top:calc(50% - 25px);
-    transform:translateY(-50%);
-    z-index:4;
+    transform:translate3d(0, -50%, 0);
+    z-index:5;
+    pointer-events:none;
+    will-change:transform, opacity;
+    transform-origin:center center;
+  }
+  #redsan-attention-hero .rah-shirt-entrance{
     display:flex;
     flex-direction:column;
     align-items:center;
     gap:16px;
-    pointer-events:none;
     opacity:0;
     animation: rah-shirt-fade-in 1.5s ease-out 0.5s forwards;
   }
@@ -3122,11 +3145,863 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     text-shadow:0 0 14px rgba(240, 0, 0, 0.6);
   }
   @keyframes rah-shirt-fade-in{
-    0%{ opacity:0; transform:translateY(-50%) translateX(30px); }
-    100%{ opacity:1; transform:translateY(-50%) translateX(0); }
+    0%{ opacity:0; transform:translateX(30px); }
+    100%{ opacity:1; transform:translateX(0); }
+  }
+  /* --- Hero Latest Blogs Showcase (Desktop after shirt exit: 3-col .mag-card set) --- */
+  @media (min-width: 881px){
+    #redsan-attention-hero .rah-panel:first-child{
+      max-width:min(46vw, 720px);
+    }
+    #redsan-attention-hero .rah-panel:not(:first-child){
+      max-width:min(40vw, 560px);
+      padding:60px 2vw 110px 5vw;
+    }
+    #redsan-attention-hero .rah-panel[data-index="2"]{
+      left:auto;
+      right:0;
+      margin-left:auto;
+      max-width:min(44vw, 660px);
+      padding:60px 5vw 110px 2vw;
+      text-align:right;
+      align-items:flex-end;
+    }
+    #redsan-attention-hero .rah-panel[data-index="2"] .rah-h1{
+      font-size:clamp(1.9rem, 3.85vw, 4.4rem);
+    }
+    #redsan-attention-hero .rah-panel[data-index="2"] .rah-body{
+      margin-left:auto;
+    }
+    #redsan-attention-hero .rah-panel[data-index="4"]{
+      left:0;
+      right:0;
+      margin:0 auto;
+      max-width:min(76vw, 960px);
+      padding:60px 5vw 90px;
+      text-align:center;
+      align-items:center;
+    }
+    #redsan-attention-hero .rah-panel[data-index="4"] .rah-eyebrow,
+    #redsan-attention-hero .rah-panel[data-index="4"] .rah-h1,
+    #redsan-attention-hero .rah-panel[data-index="4"] .rah-body,
+    #redsan-attention-hero .rah-panel[data-index="4"] .rah-cta{
+      margin-left:auto;
+      margin-right:auto;
+      text-align:center;
+    }
+    #redsan-attention-hero .rah-panel[data-index="4"] .rah-body{
+      text-shadow:0 2px 18px rgba(0, 0, 0, 0.92), 0 0 24px rgba(0, 0, 0, 0.7);
+    }
+  }
+  #redsan-attention-hero .rah-blogs-wrapper,
+  #redsan-attention-hero .rah-reels-wrapper,
+  #redsan-attention-hero .rah-banner-wrapper{
+    position:absolute;
+    right:3.4vw;
+    top:0;
+    bottom:0;
+    padding-top:6vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    width:clamp(540px, 44vw, 1120px);
+    z-index:auto;
+    opacity:1;
+    transform:none;
+    visibility:hidden;
+    pointer-events:none;
+  }
+  #redsan-attention-hero .rah-banner-wrapper{
+    width:clamp(520px, 46vw, 1020px);
+  }
+  #redsan-attention-hero .rah-reels-wrapper{
+    right:auto;
+    left:3.4vw;
+    text-shadow:none;
+  }
+  #redsan-attention-hero .rah-ig-profile,
+  .mobile-ig-reels .rah-ig-profile{
+    position:relative;
+    z-index:5;
+    display:flex;
+    align-items:center;
+    gap:clamp(12px, 1.1vw, 16px);
+    padding:clamp(10px, 0.9vw, 14px) clamp(12px, 1.1vw, 16px);
+    margin-bottom:clamp(10px, 0.95vw, 14px);
+    border-radius:14px;
+    background:rgba(17, 17, 17, 0.86);
+    border:1px solid rgba(255, 255, 255, 0.1);
+    transition:opacity 0.24s ease;
+  }
+  #redsan-attention-hero .rah-ig-avatar-ring,
+  .mobile-ig-reels .rah-ig-avatar-ring{
+    flex:0 0 auto;
+    width:clamp(46px, 3.8vw, 60px);
+    height:clamp(46px, 3.8vw, 60px);
+    padding:1.5px;
+    border-radius:50%;
+    background:rgba(255, 255, 255, 0.2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  #redsan-attention-hero .rah-ig-avatar-ring img,
+  .mobile-ig-reels .rah-ig-avatar-ring img{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #111111;
+    display:block;
+  }
+  #redsan-attention-hero .rah-ig-meta,
+  .mobile-ig-reels .rah-ig-meta{
+    min-width:0;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+  }
+  #redsan-attention-hero .rah-ig-top-row,
+  .mobile-ig-reels .rah-ig-top-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+  #redsan-attention-hero .rah-ig-handle,
+  .mobile-ig-reels .rah-ig-handle{
+    font-family:var(--body);
+    font-size:clamp(13px, 0.98vw, 15.5px);
+    font-weight:600;
+    color:#EEEEEE;
+    letter-spacing:-0.01em;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+  #redsan-attention-hero .rah-ig-name,
+  .mobile-ig-reels .rah-ig-name{
+    font-family:var(--body);
+    font-size:clamp(11px, 0.76vw, 12.5px);
+    font-weight:400;
+    color:rgba(238, 238, 238, 0.72);
+  }
+  #redsan-attention-hero .rah-ig-follow-btn,
+  .mobile-ig-reels .rah-ig-follow-btn{
+    flex:0 0 auto;
+    padding:4px 11px;
+    border-radius:999px;
+    background:#F00000;
+    color:#F8F8F8;
+    text-decoration:none;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:clamp(10px, 0.68vw, 11px);
+    font-weight:600;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    transition:background 0.2s ease;
+  }
+  #redsan-attention-hero .rah-ig-follow-btn:hover,
+  .mobile-ig-reels .rah-ig-follow-btn:hover{
+    background:#CC0000;
+  }
+  #redsan-attention-hero .rah-ig-stats,
+  .mobile-ig-reels .rah-ig-stats{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:clamp(10px, 0.7vw, 11px);
+    color:rgba(238, 238, 238, 0.75);
+  }
+  #redsan-attention-hero .rah-ig-stats strong,
+  .mobile-ig-reels .rah-ig-stats strong{
+    color:#EEEEEE;
+    font-weight:600;
+  }
+  #redsan-attention-hero .rah-ig-bio,
+  .mobile-ig-reels .rah-ig-bio{
+    font-size:clamp(10.5px, 0.74vw, 11.5px);
+    line-height:1.38;
+    color:rgba(238, 238, 238, 0.68);
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px 10px;
+  }
+  #redsan-attention-hero .rah-ig-bio a,
+  .mobile-ig-reels .rah-ig-bio a{
+    color:#F00000;
+    text-decoration:none;
+    font-weight:600;
+  }
+  #redsan-attention-hero .rah-ig-bio a:hover,
+  .mobile-ig-reels .rah-ig-bio a:hover{
+    text-decoration:underline;
+  }
+  #redsan-attention-hero .rah-blogs-head,
+  #redsan-attention-hero .rah-blogs-foot,
+  #redsan-attention-hero .rah-reels-head,
+  #redsan-attention-hero .rah-reels-foot,
+  #redsan-attention-hero .rah-banner-head,
+  #redsan-attention-hero .rah-banner-foot{
+    position:relative;
+    z-index:5;
+    transition:opacity 0.24s ease;
+  }
+  #redsan-attention-hero .rah-blogs-head,
+  #redsan-attention-hero .rah-reels-head,
+  #redsan-attention-hero .rah-banner-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:clamp(12px, 1vw, 18px);
+  }
+  #redsan-attention-hero .rah-blogs-kicker,
+  #redsan-attention-hero .rah-reels-kicker,
+  #redsan-attention-hero .rah-banner-kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:clamp(11px, 0.78vw, 13px);
+    font-weight:600;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:#F00000;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  #redsan-attention-hero .rah-blogs-controls{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  #redsan-attention-hero .rah-blogs-set-label,
+  #redsan-attention-hero .rah-reels-hint{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:clamp(11px, 0.78vw, 13px);
+    color:#EEEEEE;
+    letter-spacing:0.06em;
+    text-align:center;
+  }
+  #redsan-attention-hero .rah-blogs-set-label{
+    min-width:52px;
+  }
+  #redsan-attention-hero .rah-blogs-nav-btn{
+    width:32px;
+    height:32px;
+    border-radius:999px;
+    border:1px solid rgba(255, 255, 255, 0.2);
+    background:rgba(18, 18, 22, 0.82);
+    color:#F8F8F8;
+    font-size:15px;
+    line-height:1;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  #redsan-attention-hero .rah-blogs-nav-btn:hover{
+    background:#F00000;
+    border-color:#F00000;
+    color:#F8F8F8;
+  }
+  #redsan-attention-hero .rah-blogs-grid,
+  #redsan-attention-hero .rah-reels-grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:clamp(14px, 1.3vw, 24px);
+    align-items:stretch;
+    transition:opacity 0.2s ease;
+  }
+  #redsan-attention-hero .rah-blogs-grid.is-switching{
+    opacity:0;
+  }
+  #redsan-attention-hero .rah-train-card{
+    position:relative;
+    z-index:5;
+    display:block;
+    height:100%;
+    text-decoration:none;
+    color:#F8F8F8;
+    transform-origin:center center;
+    will-change:transform, opacity;
+    transition:none;
+    cursor:pointer;
+    background:none;
+    border:none;
+    padding:0;
+    text-align:left;
+    font:inherit;
+  }
+  #redsan-attention-hero .rah-train-card.is-orb-docked{
+    transition:transform .25s ease;
+  }
+  #redsan-attention-hero .rah-train-card.is-orb-docked:hover{
+    transform:translateY(-4px);
+  }
+  #redsan-attention-hero .rah-train-card:not(.is-orb-docked):hover{
+    transform:none;
+  }
+  #redsan-attention-hero .rah-train-flip{
+    position:relative;
+    width:100%;
+    height:100%;
+    transform-style:preserve-3d;
+    transform:perspective(1200px) rotateY(var(--train-ry, -165deg));
+    will-change:transform;
+    transition:none;
+  }
+  #redsan-attention-hero .rah-train-face{
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+  }
+  #redsan-attention-hero .rah-train-front.mag-card{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    height:100%;
+    text-decoration:none;
+    background:linear-gradient(165deg, rgba(22, 22, 26, 0.96), rgba(14, 14, 18, 0.98));
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+    transition:box-shadow .25s ease, border-color .25s ease;
+  }
+  #redsan-attention-hero .rah-train-front.mag-card:hover{
+    transform:none;
+    box-shadow:none;
+    border-color:rgba(255,255,255,0.12);
+  }
+  #redsan-attention-hero .rah-train-card.is-orb-docked:hover .rah-train-front.mag-card{
+    box-shadow:0 18px 34px rgba(240, 0, 0, 0.18);
+    border-color:rgba(240, 0, 0, 0.45);
+  }
+  #redsan-attention-hero .rah-train-back{
+    position:absolute;
+    inset:0;
+    transform:rotateY(180deg);
+    border-radius:16px;
+    border:1px solid rgba(240, 0, 0, 0.42);
+    background:
+      radial-gradient(circle at 50% 45%, rgba(240, 0, 0, 0.24) 0%, rgba(17, 17, 17, 0.96) 62%),
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 20px),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 20px),
+      #111111;
+    box-shadow:inset 0 0 28px rgba(240, 0, 0, 0.14), 0 16px 36px rgba(0, 0, 0, 0.68);
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+  #redsan-attention-hero .rah-card-back-inner{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:16px;
+    text-align:center;
+  }
+  #redsan-attention-hero .rah-card-back-badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:clamp(9px, 0.68vw, 11px);
+    letter-spacing:0.16em;
+    color:#EEEEEE;
+    padding:4px 10px;
+    border-radius:999px;
+    border:1px solid rgba(255, 255, 255, 0.18);
+    background:rgba(17, 17, 17, 0.72);
+  }
+  #redsan-attention-hero .rah-card-back-emblem{
+    position:relative;
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    border:1.5px solid #F00000;
+    box-shadow:0 0 20px rgba(240, 0, 0, 0.35);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  #redsan-attention-hero .rah-card-back-emblem::before{
+    content:"";
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    border:1px solid rgba(248, 248, 248, 0.45);
+  }
+  #redsan-attention-hero .rah-card-back-emblem::after{
+    content:"";
+    position:absolute;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#F00000;
+  }
+  #redsan-attention-hero .rah-card-back-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:clamp(10px, 0.75vw, 12px);
+    font-weight:600;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:#F00000;
+  }
+  #redsan-attention-hero .rah-blogs-grid .mag-cover{
+    min-height:0;
+    aspect-ratio:3 / 2;
+  }
+  #redsan-attention-hero .rah-blogs-grid .mag-cover .crosshair{
+    width:15px;
+    height:15px;
+    z-index:2;
+  }
+  #redsan-attention-hero .rah-blogs-grid .mag-cover .crosshair.tl{ top:12px; left:12px; }
+  #redsan-attention-hero .rah-blogs-grid .mag-cover .crosshair.br{ bottom:12px; right:12px; }
+  #redsan-attention-hero .rah-blogs-grid .mag-cover .flair{
+    top:12px;
+    right:12px;
+    font-size:10px;
+    padding:4px 9px;
+    z-index:2;
+  }
+  #redsan-attention-hero .rah-blogs-grid .mag-body{
+    padding:clamp(16px, 1.35vw, 24px);
+    display:flex;
+    flex-direction:column;
+    flex:1;
+  }
+  #redsan-attention-hero .rah-blogs-grid .mag-body .tag{
+    font-size:clamp(10px, 0.72vw, 11.5px);
+    letter-spacing:.06em;
+  }
+  #redsan-attention-hero .rah-blogs-grid .mag-body h3{
+    font-size:clamp(14.5px, 1.05vw, 18.5px);
+    margin:10px 0 10px;
+    line-height:1.35;
+    display:-webkit-box;
+    -webkit-line-clamp:3;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  #redsan-attention-hero .rah-blogs-grid .mag-body p{
+    font-size:clamp(12px, 0.85vw, 14px);
+    line-height:1.52;
+    color:rgba(255,255,255,0.68);
+    display:-webkit-box;
+    -webkit-line-clamp:4;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  #redsan-attention-hero .rah-blogs-foot,
+  #redsan-attention-hero .rah-reels-foot,
+  #redsan-attention-hero .rah-banner-foot{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:clamp(12px, 1vw, 18px);
+  }
+  #redsan-attention-hero .rah-blogs-dots{
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  #redsan-attention-hero .rah-blogs-dot{
+    width:18px;
+    height:4px;
+    border-radius:999px;
+    border:none;
+    padding:0;
+    background:rgba(255, 255, 255, 0.2);
+    cursor:pointer;
+    transition:background 0.2s ease, width 0.2s ease;
+  }
+  #redsan-attention-hero .rah-blogs-dot.active{
+    width:28px;
+    background:#F00000;
+  }
+  #redsan-attention-hero .rah-blogs-all,
+  #redsan-attention-hero .rah-reels-all,
+  .mobile-ig-reels .rah-reels-all{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    font-weight:600;
+    color:#F00000;
+    text-decoration:none;
+    letter-spacing:0.04em;
+  }
+  #redsan-attention-hero .rah-blogs-all:hover,
+  #redsan-attention-hero .rah-reels-all:hover,
+  .mobile-ig-reels .rah-reels-all:hover{
+    color:#F8F8F8;
+    text-decoration:underline;
+  }
+  #redsan-attention-hero .rah-reels-grid .rah-reel-cover,
+  .mobile-reels-grid .rah-reel-cover{
+    position:relative;
+    width:100%;
+    aspect-ratio:9 / 13.5;
+    min-height:0;
+    background:#111111;
+    overflow:hidden;
+  }
+  #redsan-attention-hero .rah-reels-grid .rah-reel-cover img,
+  .mobile-reels-grid .rah-reel-cover img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    display:block;
+    transition:transform 0.4s ease;
+  }
+  #redsan-attention-hero .rah-train-card.is-orb-docked:hover .rah-reel-cover img{
+    transform:scale(1.04);
+  }
+  #redsan-attention-hero .rah-reels-grid .rah-reel-cover::after,
+  .mobile-reels-grid .rah-reel-cover::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, rgba(17,17,17,0.12) 0%, rgba(17,17,17,0.05) 55%, rgba(17,17,17,0.58) 100%);
+    pointer-events:none;
+    z-index:1;
+  }
+  #redsan-attention-hero .rah-reel-play-btn,
+  .mobile-reels-grid .rah-reel-play-btn{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%, -50%);
+    z-index:3;
+    width:clamp(44px, 3.6vw, 56px);
+    height:clamp(44px, 3.6vw, 56px);
+    border-radius:50%;
+    background:rgba(17, 17, 17, 0.78);
+    border:2px solid #F00000;
+    color:#F8F8F8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 10px 26px rgba(0, 0, 0, 0.65), 0 0 22px rgba(240, 0, 0, 0.42);
+    transition:transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    pointer-events:none;
+  }
+  #redsan-attention-hero .rah-reel-play-btn svg,
+  .mobile-reels-grid .rah-reel-play-btn svg{
+    width:38%;
+    height:38%;
+    margin-left:3px;
+    fill:#F8F8F8;
+  }
+  #redsan-attention-hero .rah-train-card.is-orb-docked:hover .rah-reel-play-btn{
+    transform:translate(-50%, -50%) scale(1.12);
+    background:#F00000;
+    box-shadow:0 12px 32px rgba(240, 0, 0, 0.65);
+  }
+  #redsan-attention-hero .rah-reel-body,
+  .mobile-reels-grid .rah-reel-body{
+    padding:clamp(11px, 1.05vw, 16px);
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    flex:1;
+    background:#111111;
+    border-top:1px solid rgba(255, 255, 255, 0.08);
+    text-shadow:none;
+  }
+  #redsan-attention-hero .rah-reel-body .tag,
+  .mobile-reels-grid .rah-reel-body .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:clamp(9.5px, 0.68vw, 10.5px);
+    color:rgba(238, 238, 238, 0.58);
+    letter-spacing:0.04em;
+  }
+  #redsan-attention-hero .rah-reel-body h3,
+  .mobile-reels-grid .rah-reel-body h3{
+    font-size:clamp(12.5px, 0.92vw, 15px);
+    font-weight:500;
+    line-height:1.34;
+    color:#EEEEEE;
+    text-shadow:none;
+    margin:0;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  #redsan-attention-hero .rah-reel-cta-row,
+  .mobile-reels-grid .rah-reel-cta-row{
+    margin-top:auto;
+    padding-top:4px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:clamp(9.5px, 0.68vw, 10.5px);
+    color:rgba(238, 238, 238, 0.58);
+    letter-spacing:0.04em;
+  }
+  #redsan-attention-hero .rah-reel-cta-row span:last-child,
+  .mobile-reels-grid .rah-reel-cta-row span:last-child{
+    color:#F00000;
+    font-weight:600;
+  }
+  /* Mobile-only Instagram Reels Section (replaces Martech x Digital Growth card on <= 880px) */
+  .mobile-ig-reels{
+    display:none;
+  }
+  .mobile-reels-grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:8px;
+    align-items:stretch;
+  }
+  .mobile-reel-card{
+    width:100%;
+    min-width:0;
+    background:none;
+    border:none;
+    padding:0;
+    text-align:left;
+    color:#F8F8F8;
+    font:inherit;
+    cursor:pointer;
+    display:block;
+  }
+  .mobile-reel-card .mag-card{
+    display:flex;
+    flex-direction:column;
+    height:100%;
+    border-radius:10px;
+    background:#111111;
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
+  .mobile-reels-grid .rah-reel-cover{
+    aspect-ratio:9 / 14;
+  }
+  .mobile-reels-grid .rah-reel-play-btn{
+    width:30px;
+    height:30px;
+    border-width:1.5px;
+  }
+  .mobile-reels-grid .rah-reel-body{
+    padding:8px 7px;
+    gap:3px;
+  }
+  .mobile-reels-grid .rah-reel-body .tag{
+    font-size:8px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .mobile-reels-grid .rah-reel-body h3{
+    font-size:10.5px;
+    line-height:1.28;
+    -webkit-line-clamp:3;
+  }
+  .mobile-reels-grid .rah-reel-cta-row{
+    font-size:8.5px;
+    padding-top:2px;
+  }
+  .mobile-ig-reels .rah-reels-foot{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:10px;
+  }
+  .mobile-ig-reels .rah-reels-hint{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    color:rgba(238, 238, 238, 0.72);
+    letter-spacing:0.04em;
+  }
+  @media (min-width: 560px) and (max-width: 880px){
+    .mobile-reels-grid{
+      gap:12px;
+    }
+    .mobile-reels-grid .rah-reel-play-btn{
+      width:38px;
+      height:38px;
+    }
+    .mobile-reels-grid .rah-reel-body{
+      padding:10px;
+    }
+    .mobile-reels-grid .rah-reel-body h3{
+      font-size:12px;
+    }
+  }
+  /* Reel Modal Lightbox */
+  .rah-reel-modal-backdrop{
+    position:fixed;
+    inset:0;
+    z-index:100006;
+    background:rgba(17, 17, 17, 0.86);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    overflow-y:auto;
+  }
+  .rah-reel-modal-backdrop.is-open{
+    display:flex;
+  }
+  .rah-reel-modal-dialog{
+    position:relative;
+    width:100%;
+    max-width:740px;
+    max-height:92vh;
+    overflow-y:auto;
+    background:#111111;
+    border:1px solid rgba(240, 0, 0, 0.45);
+    border-radius:20px;
+    padding:24px;
+    box-shadow:0 28px 80px rgba(0, 0, 0, 0.85), 0 0 40px rgba(240, 0, 0, 0.16);
+    display:grid;
+    grid-template-columns:250px minmax(0, 1fr);
+    gap:24px;
+    align-items:center;
+    color:#F8F8F8;
+  }
+  @media (max-width: 700px){
+    .rah-reel-modal-dialog{
+      grid-template-columns:1fr;
+      max-width:360px;
+      padding:20px 18px;
+      gap:16px;
+    }
+    .rah-reel-modal-poster{
+      max-width:205px;
+      margin:0 auto;
+    }
+    .rah-reel-modal-title{
+      font-size:18px !important;
+    }
+  }
+  .rah-reel-modal-poster{
+    position:relative;
+    width:100%;
+    aspect-ratio:9 / 16;
+    border-radius:14px;
+    overflow:hidden;
+    border:1px solid rgba(255, 255, 255, 0.14);
+    background:#111111;
+  }
+  .rah-reel-modal-poster img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .rah-reel-modal-kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:#F00000;
+    margin-bottom:8px;
+  }
+  .rah-reel-modal-title{
+    font-family:var(--body);
+    font-size:22px;
+    font-weight:800;
+    line-height:1.25;
+    color:#F8F8F8;
+    margin:0 0 12px;
+  }
+  .rah-reel-modal-desc{
+    font-size:14.5px;
+    line-height:1.6;
+    color:#EEEEEE;
+    margin:0 0 22px;
+  }
+  .rah-reel-modal-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .rah-reel-modal-btn-primary{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 20px;
+    border-radius:999px;
+    background:#F00000;
+    color:#F8F8F8;
+    text-decoration:none;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    transition:background 0.2s ease;
+  }
+  .rah-reel-modal-btn-primary:hover{
+    background:#CC0000;
+  }
+  .rah-reel-modal-btn-secondary{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 18px;
+    border-radius:999px;
+    background:transparent;
+    border:1px solid rgba(255, 255, 255, 0.24);
+    color:#F8F8F8;
+    text-decoration:none;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.05em;
+    transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .rah-reel-modal-btn-secondary:hover{
+    border-color:#F00000;
+    color:#F00000;
+  }
+  #redsan-attention-hero .rah-banner-wrapper .rah-train-card,
+  #redsan-attention-hero .rah-banner-wrapper .rah-train-flip,
+  #redsan-attention-hero .rah-banner-wrapper .rah-banner-front.mag-card{
+    height:auto;
+    min-height:0;
+  }
+  #redsan-attention-hero .rah-banner-front.mag-card{
+    display:block;
+    border-radius:18px;
+    overflow:hidden;
+    border:1px solid rgba(255, 255, 255, 0.14);
+    background:transparent;
+  }
+  #redsan-attention-hero .rah-banner-media{
+    position:relative;
+    width:100%;
+    aspect-ratio:1024 / 438;
+    background:#111111;
+    overflow:hidden;
+  }
+  #redsan-attention-hero .rah-banner-media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform 0.35s ease;
+  }
+  #redsan-attention-hero .rah-banner-wrapper .rah-train-card.is-orb-docked:hover .rah-banner-media img{
+    transform:scale(1.02);
   }
   @media (max-width: 880px){
-    #redsan-attention-hero .rah-shirt-wrapper{ display:none; }
+    #redsan-attention-hero .rah-shirt-wrapper,
+    #redsan-attention-hero .rah-blogs-wrapper,
+    #redsan-attention-hero .rah-reels-wrapper,
+    #redsan-attention-hero .rah-banner-wrapper{ display:none; }
   }
 
   /* --- Mobile Hero Bifurcation --- */
@@ -3333,9 +4208,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       text-align: center !important;
       justify-content: center !important;
     }
-    .martech-section {
-      margin: 16px auto 24px !important;
+    .martech-section,
+    #martech-hero {
+      display: none !important;
+    }
+    .mobile-ig-reels {
+      display: block !important;
+      margin: 18px auto 26px !important;
       padding: 0 12px !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
     }
     .logos-section {
       padding: 28px 0 !important;
@@ -6243,11 +7125,82 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <!-- FLOATING SHIRT (glass container + caption, right side) -->
       <div class="rah-shirt-wrapper" id="rah-shirt-wrapper">
-        <div class="rah-shirt-glass" id="rah-shirt-glass">
-          <img src="assets/floating-flannel-shirt.webp" alt="Impactful Internet Shirt" class="floating-shirt-img" loading="lazy" width="800" height="699" decoding="async">
+        <div class="rah-shirt-entrance">
+          <div class="rah-shirt-glass" id="rah-shirt-glass">
+            <img src="assets/floating-flannel-shirt.webp" alt="Impactful Internet Shirt" class="floating-shirt-img" loading="lazy" width="800" height="699" decoding="async">
+          </div>
+          <p class="rah-shirt-caption">If you remember this shirt, you know how <em>impactful</em> the internet is.</p>
         </div>
-        <p class="rah-shirt-caption">If you remember this shirt, you know how <em>impactful</em> the internet is.</p>
       </div>
+
+      <!-- LATEST BLOGS IN SETS OF 3 (revealed after shirt exits with sphere motion) -->
+      <aside class="rah-blogs-wrapper" id="rah-blogs-wrapper" aria-label="Latest articles from The RedSan Journal" aria-hidden="true">
+        <div class="rah-blogs-head">
+          <span class="rah-blogs-kicker">The RedSan Journal · Latest</span>
+          <div class="rah-blogs-controls">
+            <button type="button" class="rah-blogs-nav-btn" id="rah-blogs-prev" aria-label="Previous set of 3 articles">‹</button>
+            <span class="rah-blogs-set-label" id="rah-blogs-set-label">01 / 04</span>
+            <button type="button" class="rah-blogs-nav-btn" id="rah-blogs-next" aria-label="Next set of 3 articles">›</button>
+          </div>
+        </div>
+        <div class="rah-blogs-grid" id="rah-blogs-grid"></div>
+        <div class="rah-blogs-foot">
+          <div class="rah-blogs-dots" id="rah-blogs-dots" role="tablist" aria-label="Blog set selector"></div>
+          <a href="/blog/" class="rah-blogs-all">All Dispatches →</a>
+        </div>
+      </aside>
+
+      <!-- INSTAGRAM PROFILE + REELS IN SETS OF 3 (revealed on left side with Stage 2 sphere motion) -->
+      <aside class="rah-reels-wrapper" id="rah-reels-wrapper" aria-label="Instagram profile and Reels from @buildwithsankalp" aria-hidden="true">
+        <div class="rah-ig-profile">
+          <div class="rah-ig-avatar-ring">
+            <img src="assets/sankalp-reddy.webp" alt="Sankalp Reddy (@buildwithsankalp)" width="68" height="68" loading="lazy" decoding="async">
+          </div>
+          <div class="rah-ig-meta">
+            <div class="rah-ig-top-row">
+              <div class="rah-ig-handle">
+                <span>buildwithsankalp</span>
+                <span class="rah-ig-name">· Sankalp Reddy</span>
+              </div>
+              <a href="https://www.instagram.com/buildwithsankalp/" target="_blank" rel="noopener noreferrer" class="rah-ig-follow-btn">Follow ↗</a>
+            </div>
+            <div class="rah-ig-stats">
+              <span><strong>3</strong> posts</span>
+              <span><strong>36</strong> followers</span>
+              <span><strong>5</strong> following</span>
+            </div>
+            <div class="rah-ig-bio">
+              <span>Building Redsan Digitals | DAMN-school · Marketer | Ex-Assistant Professor | Learning through failure</span>
+              <a href="https://redsan.in/" target="_blank" rel="noopener noreferrer">redsan.in</a>
+            </div>
+          </div>
+        </div>
+        <div class="rah-reels-grid" id="rah-reels-grid"></div>
+        <div class="rah-reels-foot">
+          <span class="rah-reels-hint">Click Play ▶ · @buildwithsankalp</span>
+          <a href="https://www.instagram.com/buildwithsankalp/" target="_blank" rel="noopener noreferrer" class="rah-reels-all">View Profile on Instagram →</a>
+        </div>
+      </aside>
+
+      <!-- DAMN-SCHOOL WORKSHOP BANNER (arrives from behind sphere on Stage 3 after Reels exit) -->
+      <aside class="rah-banner-wrapper" id="rah-banner-wrapper" aria-label="DAMN-SCHOOL 2-day live workshop banner" aria-hidden="true">
+        <a href="/damn-school/" class="rah-train-card rah-banner-link" data-train-idx="0" aria-label="Explore DAMN-SCHOOL 2-day live workshop">
+          <div class="rah-train-flip">
+            <div class="mag-card rah-train-face rah-train-front rah-banner-front">
+              <div class="rah-banner-media">
+                <img src="assets/damn-school-hero-banner.webp" alt="DAMN-SCHOOL: Build the Skills. Master the Systems. Shape the Future. 2-day live cohort workshop at ₹99" width="1024" height="438" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="rah-train-face rah-train-back" aria-hidden="true">
+              <div class="rah-card-back-inner">
+                <span class="rah-card-back-badge">DAMN-SCHOOL // COHORT PASS</span>
+                <div class="rah-card-back-emblem"></div>
+                <span class="rah-card-back-meta">Workshop · ₹99</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </aside>
 
       <div class="rah-panels" id="rah-panels">
 
@@ -6269,7 +7222,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <!-- SCENE 2 : BUILD -->
         <div class="rah-panel" data-index="2">
           <p class="rah-eyebrow">Stage 02 · Build</p>
-          <h2 class="rah-h1">Then we build the brand and<br>the <span class="rah-accent">platform to meet them</span></h2>
+          <h2 class="rah-h1"><span class="rah-nowrap">Then we build</span><br><span class="rah-nowrap">the brand and the</span><br><span class="rah-nowrap"><span class="rah-accent">platform to meet them</span></span></h2>
           <p class="rah-body">Websites, e-commerce storefronts, and branding designed to convert on arrival - backed by content and Digital PR that earn trust before the pitch even starts. AI-assisted production means faster turnarounds without cutting the craft.</p>
         </div>
 
@@ -6665,6 +7618,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- MOBILE INSTAGRAM REELS SHOWCASE (replaces MarTech section on mobile <= 880px) -->
+<section class="mobile-ig-reels" id="mobile-ig-reels" aria-label="Instagram profile and Reels from @buildwithsankalp">
+  <div class="rah-ig-profile">
+    <div class="rah-ig-avatar-ring">
+      <img src="assets/sankalp-reddy.webp" alt="Sankalp Reddy (@buildwithsankalp)" width="68" height="68" loading="lazy" decoding="async">
+    </div>
+    <div class="rah-ig-meta">
+      <div class="rah-ig-top-row">
+        <div class="rah-ig-handle">
+          <span>buildwithsankalp</span>
+          <span class="rah-ig-name">· Sankalp Reddy</span>
+        </div>
+        <a href="https://www.instagram.com/buildwithsankalp/" target="_blank" rel="noopener noreferrer" class="rah-ig-follow-btn">Follow ↗</a>
+      </div>
+      <div class="rah-ig-stats">
+        <span><strong>3</strong> posts</span>
+        <span><strong>36</strong> followers</span>
+        <span><strong>5</strong> following</span>
+      </div>
+      <div class="rah-ig-bio">
+        <span>Building Redsan Digitals | DAMN-school · Marketer | Ex-Assistant Professor | Learning through failure</span>
+        <a href="https://redsan.in/" target="_blank" rel="noopener noreferrer">redsan.in</a>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-reels-grid" id="mobile-reels-grid"></div>
+  <div class="rah-reels-foot">
+    <span class="rah-reels-hint">Tap a Reel to Play ▶</span>
+    <a href="https://www.instagram.com/buildwithsankalp/" target="_blank" rel="noopener noreferrer" class="rah-reels-all">View Profile on Instagram →</a>
   </div>
 </section>
 
@@ -8445,6 +9430,616 @@ const hudCoord   = document.getElementById('rah-hud-coord');
 const progressEl = document.getElementById('rah-progress-fill');
 const reticle    = document.getElementById('rah-reticle');
 const root       = document.getElementById('redsan-attention-hero');
+const shirtWrap  = document.getElementById('rah-shirt-wrapper');
+const blogsWrap  = document.getElementById('rah-blogs-wrapper');
+const blogsGrid  = document.getElementById('rah-blogs-grid');
+const blogsPrev  = document.getElementById('rah-blogs-prev');
+const blogsNext  = document.getElementById('rah-blogs-next');
+const blogsLabel = document.getElementById('rah-blogs-set-label');
+const blogsDots  = document.getElementById('rah-blogs-dots');
+const reelsWrap  = document.getElementById('rah-reels-wrapper');
+const reelsGrid  = document.getElementById('rah-reels-grid');
+const bannerWrap = document.getElementById('rah-banner-wrapper');
+const reelModal  = document.getElementById('rahReelModalBackdrop');
+const reelModalClose = document.getElementById('closeRahReelModal');
+
+/* ---- Hero latest blogs in sets of 3 cards (ordered newest first) ---- */
+const HERO_BLOG_ITEMS = [
+  {
+    href: '/blog/why-more-tries-beat-talent/',
+    img: 'assets/why-more-tries-beat-talent-redsan.webp',
+    alt: 'Why More Tries Beat More Talent: Lessons From Lost Clients',
+    flair: 'Insights',
+    tag: 'Insights · Build & Sell 101',
+    title: 'Why More Tries Beat More Talent: What Losing Clients Taught Me About Success',
+    desc: 'A founder on losing clients, the few who stayed, and why more tries matter more than talent for students, freelancers and first-time founders.'
+  },
+  {
+    href: '/blog/how-to-get-clients-coarp-framework/',
+    img: 'assets/how-to-get-clients-coarp-framework-redsan.webp',
+    alt: 'How to Get Clients: 5 Ways With the COARP Framework',
+    flair: 'Guide',
+    tag: 'Guide · Client Acquisition',
+    title: 'How to Get Clients: 5 Ways Every Student and Freelancer Should Know (The COARP Framework)',
+    desc: 'COARP explains 5 ways to get clients: content, outreach, ads, referrals and partners, with real stories from a founder for students and freelancers.'
+  },
+  {
+    href: '/blog/is-mba-worth-it-without-skills/',
+    img: 'assets/is-mba-worth-it-without-skills-redsan.webp',
+    alt: 'Is an MBA Worth It Without Skills? 3 Skills to Learn',
+    flair: 'Guide',
+    tag: 'Guide · Career & AI Skills',
+    title: 'Is an MBA Worth It Without Skills? 3 Skills Every MBA and College Student Should Build',
+    desc: 'An MBA founder on why a degree alone is not enough, and the 3 skills MBA and college students should build: communication, data stories and AI marketing.'
+  },
+  {
+    href: '/blog/redsan-best-seo-companies-in-dehradun/',
+    img: 'assets/redsan-best-seo-companies-in-dehradun.webp',
+    alt: 'Best SEO Company in Dehradun: 2026 Guide',
+    flair: 'Guide',
+    tag: 'Guide · Dehradun SEO',
+    title: 'Best SEO Company in Dehradun: Top Agencies, Services, Pricing and Selection Guide in 2026',
+    desc: 'Compare 8 Dehradun SEO companies by services, verified evidence, and pricing. A practical, evidence-based framework for choosing the right SEO partner in 2026.'
+  },
+  {
+    href: '/blog/best-digital-marketing-agency-in-dehradun/',
+    img: 'assets/redsan-best-digital-marketing-agency-dehradun.webp',
+    alt: 'Best Digital Marketing Agency in Dehradun 2026 Guide',
+    flair: 'Guide',
+    tag: 'Guide · Dehradun Marketing',
+    title: 'Best Digital Marketing Agency in Dehradun: How to Choose in 2026',
+    desc: 'Compare 8 Dehradun digital marketing agencies by services, verified evidence, and pricing. Learn how to choose the right partner for your business in 2026.'
+  },
+  {
+    href: '/blog/redsan-in-education-industry/',
+    img: 'assets/redsan-working-education-industry.webp',
+    alt: "RedSan's Work in the Education Industry",
+    flair: 'Case Study',
+    tag: 'Case Study · Education Industry',
+    title: "RedSan's Work in the Education Industry: Digital Marketing, AI & Entrepreneurship",
+    desc: "Explore RedSan Digitals' work in the education industry, from digital marketing and AI to entrepreneurship, university engagements and industry-led student learning."
+  },
+  {
+    href: '/blog/redsan-scaling-b2b-d2c-brands-online/',
+    img: 'assets/redsan-blog-scaling-businesses-online.webp',
+    alt: "Beyond Dehradun: Redsan's Pan-India Growth Stories",
+    flair: 'Case Study',
+    tag: 'Case Study · Pan-India Growth',
+    title: "Beyond Dehradun: Redsan's Pan-India Growth Stories",
+    desc: 'From a 106-to-12 SERP jump to a 110K+ audience and a ₹50 lakh+ Ayurveda business, see how Redsan helps B2B and D2C brands scale online across India.'
+  },
+  {
+    href: '/blog/redsan-dehradun-chapter-2/',
+    img: 'assets/redsan-digitals-dehradun-chapter-2.webp',
+    alt: "Redsan's Second Dehradun Chapter: From Digital Content to Red Carpets",
+    flair: 'Insights',
+    tag: 'Insights · Dehradun Chapter 2',
+    title: "Redsan's Second Dehradun Chapter: From Digital Content to Red Carpets",
+    desc: "How Himalayan Buzz became a major Redsan client, putting the agency on stage at Uttarakhand's biggest events and in front of 50+ businesses."
+  },
+  {
+    href: '/blog/redsan-dehradun-story/',
+    img: 'assets/redsan-digitals-dehradun-chapter.webp',
+    alt: "Redsan's Dehradun Chapter: How It All Began in 2023",
+    flair: 'Insights',
+    tag: 'Insights · Dehradun Chapter 1',
+    title: "Redsan's Dehradun Chapter: How It All Began in 2023",
+    desc: 'How Redsan moved to Dehradun in 2023, earned startup incubation at Uttaranchal University, and built enduring agency SOPs.'
+  },
+  {
+    href: '/blog/redsan-chandigarh-story/',
+    img: 'assets/redsan-digitals-chandigarh-chapter.webp',
+    alt: "Redsan's Chandigarh Story: The Place Where Redsan Became Redsan",
+    flair: 'Insights',
+    tag: 'Insights · Chandigarh Chapter',
+    title: "Redsan's Chandigarh Story: The Place Where Redsan Became Redsan",
+    desc: 'November 2020. Kharar. One small cafe. How Redsan started as an independent agency in Chandigarh and grew through referrals.'
+  },
+  {
+    href: '/blog/redsan-international-client-base/',
+    img: 'assets/redsan-international-client-experience.webp',
+    alt: "Before Redsan: The International Client Track Record Behind Our Founder's Experience",
+    flair: 'Insights',
+    tag: 'Insights · Agency Credentials',
+    title: "Before Redsan: The International Client Track Record Behind Our Founder's Experience",
+    desc: 'Before founding Redsan Digitals, Sankalp Reddy managed social media, creative production, and digital PR for clients across Texas and London.'
+  },
+  {
+    href: '/blog/google-ads-vs-meta-ads/',
+    img: 'assets/google-ads-vs-meta-ads-paid-advertising-2026-redsan.webp',
+    alt: 'Google Ads vs Meta Ads: Which Is Right for Your Business in 2026?',
+    flair: 'Guide',
+    tag: 'Guide · Performance Marketing',
+    title: 'Google Ads vs Meta Ads: Which Is Right for Your Business in 2026?',
+    desc: 'Real campaign numbers in INR, real client outcomes, and a diagnostic questionnaire to help business owners pick the right paid ad channel.'
+  }
+];
+const HERO_SET_SIZE = 3;
+const HERO_TOTAL_SETS = Math.ceil(HERO_BLOG_ITEMS.length / HERO_SET_SIZE);
+let currentBlogSet = 0;
+
+/* ---- Shared hero animation state (declared before initial render calls to avoid ES module TDZ errors) ---- */
+let currentProgress = 0;
+let currentOrbit = 0;
+let currentReelOrbit = 0;
+let currentReelExitOrbit = 0;
+let currentBannerExitOrbit = 0;
+let isAnimating = false;
+let scene3d = null;
+let sphereNdcX = 0;
+let sphereNdcY = 0;
+let sphereOriginProjReady = false;
+let sphereOriginNdcX = 0;
+let sphereOriginNdcY = 0;
+
+/* ---- Hero Stage 02 Instagram Reels (from D:\thumbnails) ---- */
+const HERO_REEL_ITEMS = [
+  {
+    img: 'assets/reel-more-tries-redsan.webp',
+    alt: 'So Many Clients Lost? Talent Nahi, Badhao Tries Instagram Reel',
+    flair: 'Reel 01',
+    handle: '@buildwithsankalp · Growth',
+    title: 'So Many Clients Lost? Talent Nahi, Badhao Tries',
+    desc: 'Why increasing attempts and volume of outreach beats waiting to become talented.',
+    reelUrl: 'https://www.instagram.com/buildwithsankalp/',
+    blogHref: '/blog/why-more-tries-beat-talent/'
+  },
+  {
+    img: 'assets/reel-coarp-framework-redsan.webp',
+    alt: 'Clients Laane Ke Sirf 5 Tarike: The COARP Framework Instagram Reel',
+    flair: 'Reel 02',
+    handle: '@buildwithsankalp · COARP',
+    title: 'Clients Laane Ke Sirf 5 Tarike: The COARP Framework',
+    desc: 'Every repeatable client acquisition channel distilled into one word: Content, Outreach, Ads, Referrals and Partners.',
+    reelUrl: 'https://www.instagram.com/buildwithsankalp/',
+    blogHref: '/blog/how-to-get-clients-coarp-framework/'
+  },
+  {
+    img: 'assets/reel-mba-3-skills-redsan.webp',
+    alt: '2 Saal Ki MBA Waste? 3 Skills You Actually Need Instagram Reel',
+    flair: 'Reel 03',
+    handle: '@buildwithsankalp · Skills',
+    title: '2 Saal Ki MBA Waste? 3 Skills You Actually Need',
+    desc: 'Communication, data storytelling and AI marketing skills that actually make a degree pay off.',
+    reelUrl: 'https://www.instagram.com/buildwithsankalp/',
+    blogHref: '/blog/is-mba-worth-it-without-skills/'
+  }
+];
+
+function buildReelFrontMarkup(item) {
+  return `
+    <div class="mag-card rah-train-face rah-train-front">
+      <div class="rah-reel-cover">
+        <img src="${item.img}" alt="${item.alt.replace(/"/g, '&quot;')}" width="720" height="1280" loading="lazy" decoding="async">
+        <span class="rah-reel-play-btn" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </div>
+      <div class="rah-reel-body">
+        <div class="tag">${item.handle}</div>
+        <h3>${item.title}</h3>
+        <div class="rah-reel-cta-row">
+          <span>${item.flair}</span>
+          <span>Play ▶</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderHeroReels() {
+  if (reelsGrid) {
+    reelsGrid.innerHTML = HERO_REEL_ITEMS.map((item, idx) => `
+      <button type="button" class="rah-train-card rah-reel-btn" data-train-idx="${idx}" data-reel-idx="${idx}" aria-label="Play Reel: ${item.title.replace(/"/g, '&quot;')}">
+        <div class="rah-train-flip">
+          ${buildReelFrontMarkup(item)}
+          <div class="rah-train-face rah-train-back" aria-hidden="true">
+            <div class="rah-card-back-inner">
+              <span class="rah-card-back-badge">REDSAN // REEL</span>
+              <div class="rah-card-back-emblem"></div>
+              <span class="rah-card-back-meta">${item.flair}</span>
+            </div>
+          </div>
+        </div>
+      </button>
+    `).join('');
+  }
+  const mobileReelsGrid = document.getElementById('mobile-reels-grid');
+  if (mobileReelsGrid) {
+    mobileReelsGrid.innerHTML = HERO_REEL_ITEMS.map((item, idx) => `
+      <button type="button" class="mobile-reel-card" data-reel-idx="${idx}" aria-label="Play Reel: ${item.title.replace(/"/g, '&quot;')}">
+        ${buildReelFrontMarkup(item)}
+      </button>
+    `).join('');
+    mobileReelsGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-reel-idx]');
+      if (btn) openReelModal(Number(btn.getAttribute('data-reel-idx')));
+    });
+  }
+}
+
+function openReelModal(idx) {
+  const item = HERO_REEL_ITEMS[idx];
+  if (!item || !reelModal) return;
+  const poster = document.getElementById('rahReelModalImg');
+  const kicker = document.getElementById('rahReelModalKicker');
+  const titleEl = document.getElementById('rahReelModalTitle');
+  const descEl = document.getElementById('rahReelModalDesc');
+  const igBtn = document.getElementById('rahReelModalIgBtn');
+  const blogBtn = document.getElementById('rahReelModalBlogBtn');
+  if (poster) { poster.src = item.img; poster.alt = item.alt; }
+  if (kicker) kicker.textContent = item.handle;
+  if (titleEl) titleEl.textContent = item.title;
+  if (descEl) descEl.textContent = item.desc;
+  if (igBtn) igBtn.href = item.reelUrl;
+  if (blogBtn) blogBtn.href = item.blogHref;
+  reelModal.classList.add('is-open');
+}
+
+function closeReelModal() {
+  if (reelModal) reelModal.classList.remove('is-open');
+}
+
+if (reelsGrid) {
+  reelsGrid.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-reel-idx]');
+    if (!btn) return;
+    openReelModal(Number(btn.getAttribute('data-reel-idx')));
+  });
+}
+if (reelModalClose) reelModalClose.addEventListener('click', closeReelModal);
+if (reelModal) {
+  reelModal.addEventListener('click', (e) => {
+    if (e.target === reelModal) closeReelModal();
+  });
+}
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && reelModal && reelModal.classList.contains('is-open')) {
+    closeReelModal();
+  }
+});
+
+function renderHeroBlogSet(setIndex, animate) {
+  if (!blogsGrid) return;
+  currentBlogSet = ((setIndex % HERO_TOTAL_SETS) + HERO_TOTAL_SETS) % HERO_TOTAL_SETS;
+  const start = currentBlogSet * HERO_SET_SIZE;
+  const slice = HERO_BLOG_ITEMS.slice(start, start + HERO_SET_SIZE);
+
+  const buildMarkup = () => {
+    blogsGrid.innerHTML = slice.map((item, idx) => `
+      <a href="${item.href}" class="rah-train-card" data-train-idx="${idx}">
+        <div class="rah-train-flip">
+          <div class="mag-card rah-train-face rah-train-front">
+            <div class="mag-cover"><span class="crosshair tl" style="z-index:2;"></span><span class="crosshair br" style="z-index:2;"></span><img src="${item.img}" alt="${item.alt.replace(/"/g, '&quot;')}" width="1536" height="1024" loading="lazy" decoding="async"><span class="flair" style="z-index:2;">${item.flair}</span></div>
+            <div class="mag-body">
+              <div class="tag">${item.tag}</div>
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+            </div>
+          </div>
+          <div class="rah-train-face rah-train-back" aria-hidden="true">
+            <span class="crosshair tl"></span>
+            <span class="crosshair br"></span>
+            <div class="rah-card-back-inner">
+              <span class="rah-card-back-badge">REDSAN // DISPATCH</span>
+              <div class="rah-card-back-emblem"></div>
+              <span class="rah-card-back-meta">${item.flair}</span>
+            </div>
+          </div>
+        </div>
+      </a>
+    `).join('');
+
+    if (typeof updateHeroSatellites === 'function') {
+      updateHeroSatellites(currentOrbit, currentReelOrbit, currentReelExitOrbit, currentBannerExitOrbit);
+    }
+
+    if (blogsLabel) {
+      blogsLabel.textContent = `${String(currentBlogSet + 1).padStart(2, '0')} / ${String(HERO_TOTAL_SETS).padStart(2, '0')}`;
+    }
+    if (blogsDots) {
+      Array.from(blogsDots.children).forEach((dot, idx) => {
+        const isActive = idx === currentBlogSet;
+        dot.classList.toggle('active', isActive);
+        dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+    }
+  };
+
+  if (animate) {
+    blogsGrid.classList.add('is-switching');
+    setTimeout(() => {
+      buildMarkup();
+      blogsGrid.classList.remove('is-switching');
+    }, 150);
+  } else {
+    buildMarkup();
+  }
+}
+
+if (blogsDots) {
+  blogsDots.innerHTML = Array.from({ length: HERO_TOTAL_SETS }, (_, i) =>
+    `<button type="button" class="rah-blogs-dot${i === 0 ? ' active' : ''}" data-set="${i}" role="tab" aria-label="Show blog set ${i + 1}" aria-selected="${i === 0 ? 'true' : 'false'}"></button>`
+  ).join('');
+  blogsDots.addEventListener('click', (e) => {
+    const btn = e.target.closest('.rah-blogs-dot');
+    if (btn) renderHeroBlogSet(Number(btn.getAttribute('data-set')), true);
+  });
+}
+if (blogsPrev) blogsPrev.addEventListener('click', () => renderHeroBlogSet(currentBlogSet - 1, true));
+if (blogsNext) blogsNext.addEventListener('click', () => renderHeroBlogSet(currentBlogSet + 1, true));
+renderHeroReels();
+renderHeroBlogSet(0, false);
+
+function resetTrainHidden(wrapEl, cards, headEl, footEl, entryAngle = '-165deg') {
+  wrapEl.style.visibility = 'hidden';
+  wrapEl.style.pointerEvents = 'none';
+  wrapEl.setAttribute('aria-hidden', 'true');
+  cards.forEach((card) => {
+    const flip = card.querySelector('.rah-train-flip');
+    card.classList.remove('is-orb-docked');
+    card.style.opacity = '0';
+    card.style.visibility = 'hidden';
+    card.style.pointerEvents = 'none';
+    card.style.zIndex = '2';
+    if (flip) flip.style.setProperty('--train-ry', entryAngle);
+  });
+  if (headEl) headEl.style.opacity = '0';
+  if (footEl) footEl.style.opacity = '0';
+}
+
+function lockTrainDocked(wrapEl, cards, headEl, footEl) {
+  wrapEl.style.visibility = 'visible';
+  wrapEl.style.pointerEvents = 'auto';
+  wrapEl.setAttribute('aria-hidden', 'false');
+  cards.forEach((card) => {
+    const flip = card.querySelector('.rah-train-flip');
+    card.style.opacity = '1';
+    card.style.visibility = 'visible';
+    card.style.pointerEvents = 'auto';
+    card.style.zIndex = '5';
+    card.style.transform = '';
+    card.classList.add('is-orb-docked');
+    if (flip) flip.style.setProperty('--train-ry', '0deg');
+  });
+  if (headEl) headEl.style.opacity = '1';
+  if (footEl) footEl.style.opacity = '1';
+}
+
+function driveTrainEnter(wrapEl, cards, headEl, footEl, uTotal, sCx, sCy, vw, vh, side = 'right') {
+  if (!wrapEl) return;
+  const isLeft = side === 'left';
+  const entryAngle = isLeft ? '165deg' : '-165deg';
+  if (uTotal <= 0.0001) { resetTrainHidden(wrapEl, cards, headEl, footEl, entryAngle); return; }
+  if (uTotal >= 0.9995) { lockTrainDocked(wrapEl, cards, headEl, footEl); return; }
+
+  wrapEl.style.visibility = 'visible';
+  wrapEl.style.pointerEvents = 'none';
+  wrapEl.setAttribute('aria-hidden', 'true');
+
+  const wrapLeft = wrapEl.offsetLeft;
+  const wrapTop = wrapEl.offsetTop;
+  const edgeCard = isLeft ? cards[0] : cards[cards.length - 1];
+  const edgeSlotCx = edgeCard ? (wrapLeft + edgeCard.offsetLeft + (edgeCard.offsetWidth * 0.5)) : (isLeft ? vw * 0.12 : vw * 0.88);
+  const rxOrb = Math.max(240, (isLeft ? (sCx - edgeSlotCx) : (edgeSlotCx - sCx)) * 1.04);
+  const theta0 = isLeft ? (Math.PI * 1.52) : (Math.PI * 1.48);
+
+  cards.forEach((card, idx) => {
+    const flip = card.querySelector('.rah-train-flip');
+    const staggerIdx = isLeft ? ((cards.length - 1) - idx) : idx;
+    const u = Math.max(0, Math.min(1, (uTotal - (staggerIdx * 0.14)) / 0.72));
+
+    if (u <= 0.0001) {
+      card.classList.remove('is-orb-docked');
+      card.style.opacity = '0';
+      card.style.visibility = 'hidden';
+      card.style.pointerEvents = 'none';
+      card.style.zIndex = '2';
+      if (flip) flip.style.setProperty('--train-ry', entryAngle);
+      return;
+    }
+    if (u >= 0.9995) {
+      card.style.opacity = '1';
+      card.style.visibility = 'visible';
+      card.style.pointerEvents = 'auto';
+      card.style.zIndex = '5';
+      card.style.transform = '';
+      card.classList.add('is-orb-docked');
+      if (flip) flip.style.setProperty('--train-ry', '0deg');
+      return;
+    }
+
+    card.classList.remove('is-orb-docked');
+    const slotCx = wrapLeft + card.offsetLeft + (card.offsetWidth * 0.5);
+    const slotCy = wrapTop + card.offsetTop + (card.offsetHeight * 0.5);
+
+    const cosSlot = Math.max(-0.98, Math.min(0.98, (slotCx - sCx) / rxOrb));
+    const thetaEnd = isLeft ? Math.acos(cosSlot) : ((Math.PI * 2) + Math.acos(cosSlot));
+    const theta = theta0 + ((thetaEnd - theta0) * u);
+    const depth = Math.sin(theta);
+
+    const targetX = sCx + (rxOrb * Math.cos(theta));
+    const orbYBase = sCy + (depth * (vh * 0.14));
+    const targetY = orbYBase + ((slotCy - orbYBase) * Math.pow(u, 2.1));
+
+    const sc = Math.min(1, (0.48 + 0.52 * u) / (1 - (0.12 * depth * (1 - u))));
+    const rotZ = (isLeft ? 8 : -8) * Math.sin(u * Math.PI);
+    const ryTarget = isLeft ? 165 : -165;
+    if (flip) flip.style.setProperty('--train-ry', `${(ryTarget * (1 - u)).toFixed(2)}deg`);
+
+    const cardOpacity = u < 0.22 ? (0.5 - 0.5 * Math.cos((u / 0.22) * Math.PI)) : 1;
+    card.style.opacity = cardOpacity.toFixed(3);
+    card.style.visibility = 'visible';
+    card.style.pointerEvents = 'none';
+    card.style.zIndex = depth >= -0.08 ? '5' : '2';
+    card.style.transform = `translate3d(${(targetX - slotCx).toFixed(1)}px, ${(targetY - slotCy).toFixed(1)}px, 0) rotateZ(${rotZ.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+  });
+
+  const uiOpacity = uTotal > 0.78 ? Math.min(1, (uTotal - 0.78) / 0.20) : 0;
+  if (headEl) headEl.style.opacity = uiOpacity.toFixed(3);
+  if (footEl) footEl.style.opacity = uiOpacity.toFixed(3);
+}
+
+function driveTrainExit(wrapEl, cards, headEl, footEl, uTotal, sCx, sCy, vw, vh, side = 'right') {
+  if (!wrapEl) return;
+  const isLeft = side === 'left';
+  const entryAngle = isLeft ? '165deg' : '-165deg';
+  if (uTotal <= 0.0001) { lockTrainDocked(wrapEl, cards, headEl, footEl); return; }
+  if (uTotal >= 0.9995) { resetTrainHidden(wrapEl, cards, headEl, footEl, entryAngle); return; }
+
+  wrapEl.style.visibility = 'visible';
+  wrapEl.style.pointerEvents = 'none';
+  wrapEl.setAttribute('aria-hidden', 'true');
+
+  const wrapLeft = wrapEl.offsetLeft;
+  const wrapTop = wrapEl.offsetTop;
+  const edgeCard = isLeft ? cards[0] : cards[cards.length - 1];
+  const edgeSlotCx = edgeCard ? (wrapLeft + edgeCard.offsetLeft + (edgeCard.offsetWidth * 0.5)) : (isLeft ? vw * 0.12 : vw * 0.88);
+  const rxOrb = Math.max(240, (isLeft ? (sCx - edgeSlotCx) : (edgeSlotCx - sCx)) * 1.04);
+  const thetaExit = Math.PI * 1.48;
+
+  cards.forEach((card, idx) => {
+    const flip = card.querySelector('.rah-train-flip');
+    // Outer-edge card leads out around its outer orbital limb first so coaches never cross
+    const staggerIdx = isLeft ? idx : ((cards.length - 1) - idx);
+    const u = Math.max(0, Math.min(1, (uTotal - (staggerIdx * 0.10)) / 0.80));
+
+    if (u <= 0.0001) {
+      card.style.opacity = '1';
+      card.style.visibility = 'visible';
+      card.style.pointerEvents = 'none';
+      card.style.zIndex = '5';
+      card.style.transform = '';
+      card.classList.add('is-orb-docked');
+      if (flip) flip.style.setProperty('--train-ry', '0deg');
+      return;
+    }
+    if (u >= 0.9995) {
+      card.classList.remove('is-orb-docked');
+      card.style.opacity = '0';
+      card.style.visibility = 'hidden';
+      card.style.pointerEvents = 'none';
+      card.style.zIndex = '2';
+      if (flip) flip.style.setProperty('--train-ry', entryAngle);
+      return;
+    }
+
+    card.classList.remove('is-orb-docked');
+    const slotCx = wrapLeft + card.offsetLeft + (card.offsetWidth * 0.5);
+    const slotCy = wrapTop + card.offsetTop + (card.offsetHeight * 0.5);
+
+    const cosSlot = Math.max(-0.98, Math.min(0.98, (slotCx - sCx) / rxOrb));
+    const thetaStart = isLeft ? Math.acos(cosSlot) : ((Math.PI * 2) + Math.acos(cosSlot));
+    const theta = thetaStart + ((thetaExit - thetaStart) * u);
+    const depth = Math.sin(theta);
+
+    const targetX = sCx + (rxOrb * Math.cos(theta));
+    const orbYBase = sCy + (depth * (vh * 0.14));
+    const targetY = slotCy + ((orbYBase - slotCy) * (1 - Math.pow(1 - u, 2)));
+
+    const baseScale = 1 - (0.52 * u);
+    const depthScale = 1 / (1 - (0.12 * depth * u));
+    const sc = Math.max(0.42, Math.min(1, baseScale * depthScale));
+    const rotZ = (isLeft ? 8 : -8) * Math.sin(u * Math.PI);
+    if (flip) flip.style.setProperty('--train-ry', `${((isLeft ? 165 : -165) * u).toFixed(2)}deg`);
+
+    let cardOpacity = 1;
+    if (u > 0.64) {
+      cardOpacity = 0.5 + 0.5 * Math.cos(((u - 0.64) / 0.36) * Math.PI);
+    }
+
+    card.style.opacity = cardOpacity.toFixed(3);
+    card.style.visibility = 'visible';
+    card.style.pointerEvents = 'none';
+    card.style.zIndex = depth >= -0.08 ? '5' : '2';
+    card.style.transform = `translate3d(${(targetX - slotCx).toFixed(1)}px, ${(targetY - slotCy).toFixed(1)}px, 0) rotateZ(${rotZ.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+  });
+
+  const uiOpacity = uTotal < 0.20 ? (1 - (uTotal / 0.20)) : 0;
+  if (headEl) headEl.style.opacity = uiOpacity.toFixed(3);
+  if (footEl) footEl.style.opacity = uiOpacity.toFixed(3);
+}
+
+function updateHeroSatellites(orbit1, orbit2, orbit3 = 0, orbit4 = 0) {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const hasSphereDelta = Boolean(sphereOriginProjReady && scene3d);
+  const sphereDx = hasSphereDelta ? (sphereNdcX - sphereOriginNdcX) : 0;
+  const sphereDy = hasSphereDelta ? (sphereNdcY - sphereOriginNdcY) : 0;
+
+  // Live screen center of the 3D sphere wireframe + particles
+  const sCx = hasSphereDelta ? ((sphereNdcX * 0.5 + 0.5) * vw) : (vw * 0.5);
+  const sCy = hasSphereDelta ? ((-sphereNdcY * 0.5 + 0.5) * vh) : (vh * 0.5);
+
+  if (shirtWrap) {
+    const us = Math.max(0, Math.min(1, orbit1 / 0.46));
+    const shirtW = shirtWrap.offsetWidth || Math.min(420, Math.max(320, vw * 0.28));
+    const shirtRestCx = vw - (0.03 * vw) - (shirtW * 0.5);
+    const shirtRestCy = (vh * 0.5) - 25;
+
+    if (us <= 0.0001) {
+      shirtWrap.style.opacity = '1';
+      shirtWrap.style.visibility = 'visible';
+      shirtWrap.style.zIndex = '5';
+      shirtWrap.style.pointerEvents = 'none';
+      shirtWrap.removeAttribute('aria-hidden');
+      shirtWrap.style.transform = 'translate3d(0px, -50%, 0)';
+    } else if (us >= 1) {
+      shirtWrap.style.opacity = '0';
+      shirtWrap.style.visibility = 'hidden';
+      shirtWrap.style.zIndex = '2';
+      shirtWrap.style.pointerEvents = 'none';
+      shirtWrap.setAttribute('aria-hidden', 'true');
+    } else {
+      const thetaS = us * (Math.PI * 1.22);
+      const rxS = Math.max(180, shirtRestCx - sCx);
+      const ryS = vh * 0.25;
+      const sx = sCx + (rxS * Math.cos(thetaS)) + (sphereDx * vw * 0.04 * (1 - us));
+      const sy = sCy - 25 + (ryS * Math.sin(thetaS)) + (-sphereDy * vh * 0.04 * (1 - us));
+      const depthS = Math.sin(thetaS * 0.85);
+      const shirtScale = Math.max(0.45, 1.0 + (0.08 * depthS) - (0.52 * us * us));
+      const shirtOpacity = us > 0.70 ? (0.5 + 0.5 * Math.cos(((us - 0.70) / 0.30) * Math.PI)) : 1;
+
+      shirtWrap.style.opacity = shirtOpacity.toFixed(3);
+      shirtWrap.style.visibility = 'visible';
+      shirtWrap.style.zIndex = us < 0.76 ? '5' : '2';
+      shirtWrap.style.pointerEvents = 'none';
+      shirtWrap.removeAttribute('aria-hidden');
+      shirtWrap.style.transform = `perspective(1400px) translate3d(${(sx - shirtRestCx).toFixed(1)}px, calc(-50% + ${(sy - shirtRestCy).toFixed(1)}px), 0) rotateY(${(-us * 64).toFixed(2)}deg) rotateZ(${(-10 * Math.sin(thetaS)).toFixed(2)}deg) scale(${shirtScale.toFixed(3)})`;
+    }
+  }
+
+  if (blogsWrap) {
+    const bCards = blogsGrid ? Array.from(blogsGrid.querySelectorAll('.rah-train-card')) : [];
+    const bHead = blogsWrap.querySelector('.rah-blogs-head');
+    const bFoot = blogsWrap.querySelector('.rah-blogs-foot');
+    if (orbit2 > 0.0001) {
+      driveTrainExit(blogsWrap, bCards, bHead, bFoot, Math.max(0, Math.min(1, orbit2 / 0.48)), sCx, sCy, vw, vh, 'right');
+    } else {
+      driveTrainEnter(blogsWrap, bCards, bHead, bFoot, Math.max(0, Math.min(1, (orbit1 - 0.18) / 0.82)), sCx, sCy, vw, vh, 'right');
+    }
+  }
+
+  if (reelsWrap) {
+    const rCards = reelsGrid ? Array.from(reelsGrid.querySelectorAll('.rah-train-card')) : [];
+    const rHead = reelsWrap.querySelector('.rah-ig-profile');
+    const rFoot = reelsWrap.querySelector('.rah-reels-foot');
+    if (orbit3 > 0.0001) {
+      driveTrainExit(reelsWrap, rCards, rHead, rFoot, Math.max(0, Math.min(1, orbit3 / 0.48)), sCx, sCy, vw, vh, 'left');
+    } else {
+      driveTrainEnter(reelsWrap, rCards, rHead, rFoot, Math.max(0, Math.min(1, (orbit2 - 0.18) / 0.82)), sCx, sCy, vw, vh, 'left');
+    }
+  }
+
+  if (bannerWrap) {
+    const banCards = Array.from(bannerWrap.querySelectorAll('.rah-train-card'));
+    if (orbit4 > 0.0001) {
+      driveTrainExit(bannerWrap, banCards, null, null, Math.max(0, Math.min(1, orbit4 / 0.56)), sCx, sCy, vw, vh, 'right');
+    } else {
+      driveTrainEnter(bannerWrap, banCards, null, null, Math.max(0, Math.min(1, (orbit3 - 0.18) / 0.82)), sCx, sCy, vw, vh, 'right');
+    }
+  }
+}
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isSmall = window.matchMedia('(max-width: 680px)').matches;
@@ -8458,9 +10053,6 @@ window.addEventListener('pointermove', (e) => {
   reticle.style.transform = `translate(${x}px, ${y}px)`;
 });
 
-/* ---- progress state for the 5 stages ---- */
-let currentProgress = 0;
-let isAnimating = false;
 window.__heroProgress = 0;
 
 /* ---- panel crossfade driven purely by progress across the 5 stages ---- */
@@ -8489,6 +10081,13 @@ function updatePanels(p) {
     hudLabel.textContent = labels[activeIdx];
     if (activeIdx > 0) spawnBurstSafe();
   }
+  if (!isAnimating) {
+    currentOrbit = p >= 0.24 ? 1 : Math.max(0, Math.min(1, p / 0.25));
+    currentReelOrbit = p >= 0.49 ? 1 : (p <= 0.25 ? 0 : Math.max(0, Math.min(1, (p - 0.25) / 0.25)));
+    currentReelExitOrbit = p >= 0.74 ? 1 : (p <= 0.50 ? 0 : Math.max(0, Math.min(1, (p - 0.50) / 0.25)));
+    currentBannerExitOrbit = p >= 0.99 ? 1 : (p <= 0.75 ? 0 : Math.max(0, Math.min(1, (p - 0.75) / 0.25)));
+  }
+  updateHeroSatellites(currentOrbit, currentReelOrbit, currentReelExitOrbit, currentBannerExitOrbit);
 }
 updatePanels(0);
 
@@ -8621,7 +10220,6 @@ window.initGlobalSpaceBg = initGlobalSpaceBg;
 initGlobalSpaceBg();
 
 /* ---- 3D scene (guarded : page still works with no WebGL) ---- */
-let scene3d = null;
 
 function buildScene() {
   let renderer;
@@ -8744,12 +10342,27 @@ function buildScene() {
   window.addEventListener('resize', resize);
   resize();
 
+  const sphereOriginVec = new THREE.Vector3(0, 0, 0);
+
   return {
     spawnBurst,
     render(p, dt, now) {
       const camPos = curve.getPointAt(p);
       camera.position.copy(camPos);
       camera.lookAt(lookAtLerp(p));
+      camera.updateMatrixWorld();
+
+      const proj = sphereOriginVec.clone().project(camera);
+      sphereNdcX = proj.x;
+      sphereNdcY = proj.y;
+      if (!sphereOriginProjReady) {
+        sphereOriginNdcX = proj.x;
+        sphereOriginNdcY = proj.y;
+        sphereOriginProjReady = true;
+      }
+      if (p > 0 && (p < 0.999 || currentOrbit < 1 || currentReelOrbit < 1 || currentReelExitOrbit < 1 || currentBannerExitOrbit < 1)) {
+        updateHeroSatellites(currentOrbit, currentReelOrbit, currentReelExitOrbit, currentBannerExitOrbit);
+      }
 
       if (!reduceMotion) {
         crystalPoints.rotation.y += dt * 0.08;
@@ -8823,14 +10436,33 @@ function speedRampEase(t) {
 function animateProgressTo(targetP, duration) {
   isAnimating = true;
   const startP = currentProgress;
+  const startOrbit = currentOrbit;
+  const targetOrbit = targetP >= 0.24 ? 1 : 0;
+  const startReelOrbit = currentReelOrbit;
+  const targetReelOrbit = targetP >= 0.49 ? 1 : 0;
+  const startReelExitOrbit = currentReelExitOrbit;
+  const targetReelExitOrbit = targetP >= 0.74 ? 1 : 0;
+  const startBannerExitOrbit = currentBannerExitOrbit;
+  const targetBannerExitOrbit = targetP >= 0.99 ? 1 : 0;
+  const isOrbitTransition = (Math.abs(targetOrbit - startOrbit) > 0.01)
+    || (Math.abs(targetReelOrbit - startReelOrbit) > 0.01)
+    || (Math.abs(targetReelExitOrbit - startReelExitOrbit) > 0.01)
+    || (Math.abs(targetBannerExitOrbit - startBannerExitOrbit) > 0.01);
+  const stepDuration = isOrbitTransition ? Math.max(duration, 1850) : duration;
   const startTime = performance.now();
 
   function animStep(now) {
     const elapsed = now - startTime;
-    const t = Math.min(elapsed / duration, 1);
-    // Dynamic cinematic speed ramp: slow departure accelerating into high speed
+    const t = Math.min(elapsed / stepDuration, 1);
+    // Dynamic cinematic speed ramp for camera flythrough
     const ease = speedRampEase(t);
+    // Uniform sinusoidal ease for smooth satellite orbit (prevents sudden speed-ramp pop)
+    const orbitEase = 0.5 - 0.5 * Math.cos(t * Math.PI);
     currentProgress = startP + (targetP - startP) * ease;
+    currentOrbit = startOrbit + (targetOrbit - startOrbit) * orbitEase;
+    currentReelOrbit = startReelOrbit + (targetReelOrbit - startReelOrbit) * orbitEase;
+    currentReelExitOrbit = startReelExitOrbit + (targetReelExitOrbit - startReelExitOrbit) * orbitEase;
+    currentBannerExitOrbit = startBannerExitOrbit + (targetBannerExitOrbit - startBannerExitOrbit) * orbitEase;
     window.__heroProgress = currentProgress;
 
     updatePanels(currentProgress);
@@ -8840,6 +10472,10 @@ function animateProgressTo(targetP, duration) {
       requestAnimationFrame(animStep);
     } else {
       currentProgress = targetP;
+      currentOrbit = targetOrbit;
+      currentReelOrbit = targetReelOrbit;
+      currentReelExitOrbit = targetReelExitOrbit;
+      currentBannerExitOrbit = targetBannerExitOrbit;
       window.__heroProgress = currentProgress;
       updatePanels(currentProgress);
       if (progressEl) progressEl.style.height = (currentProgress * 100) + '%';
@@ -8890,6 +10526,7 @@ function handleHeroStep(direction) {
 
 // Mouse Wheel Navigation
 window.addEventListener('wheel', (e) => {
+  if (reelModal && reelModal.classList.contains('is-open')) return;
   const scrollY = window.scrollY;
 
   // When at top of page in hero section
@@ -8906,6 +10543,7 @@ window.addEventListener('wheel', (e) => {
 
 // Keyboard navigation (Arrow keys, Space, PageDown/Up)
 window.addEventListener('keydown', (e) => {
+  if (reelModal && reelModal.classList.contains('is-open')) return;
   if (window.scrollY <= 25) {
     if (['ArrowDown', 'PageDown', ' '].includes(e.key)) {
       e.preventDefault();
@@ -9972,6 +11610,25 @@ function initCigaretteSmoke() {
   });
 })();
 </script>
+
+<!-- INSTAGRAM REEL PREVIEW MODAL -->
+<div class="rah-reel-modal-backdrop" id="rahReelModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="rahReelModalTitle">
+  <div class="rah-reel-modal-dialog">
+    <button type="button" class="modal-close-btn" id="closeRahReelModal" aria-label="Close Reel modal">✕</button>
+    <div class="rah-reel-modal-poster">
+      <img id="rahReelModalImg" src="assets/reel-more-tries-redsan.webp" alt="Instagram Reel preview" width="720" height="1280" loading="lazy" decoding="async">
+    </div>
+    <div class="rah-reel-modal-content">
+      <div class="rah-reel-modal-kicker" id="rahReelModalKicker">@buildwithsankalp · Reel</div>
+      <h3 class="rah-reel-modal-title" id="rahReelModalTitle">So Many Clients Lost? Talent Nahi, Badhao Tries</h3>
+      <p class="rah-reel-modal-desc" id="rahReelModalDesc">Why increasing attempts and volume of outreach beats waiting to become talented.</p>
+      <div class="rah-reel-modal-actions">
+        <a id="rahReelModalIgBtn" href="https://www.instagram.com/buildwithsankalp/" target="_blank" rel="noopener noreferrer" class="rah-reel-modal-btn-primary">Watch Reel on Instagram ↗</a>
+        <a id="rahReelModalBlogBtn" href="/blog/why-more-tries-beat-talent/" class="rah-reel-modal-btn-secondary">Read Full Article →</a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- GROWTH AUDIT CAPTURE MODAL -->
 <div class="growth-audit-modal-backdrop" id="growthAuditModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="growthAuditModalTitle">
