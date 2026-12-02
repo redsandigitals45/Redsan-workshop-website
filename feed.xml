@@ -5,13 +5,22 @@
     <link>https://redsan.in/blog/</link>
     <description>Actionable teardowns, verified client playbooks, and strategic perspectives on Web Engineering, SEO, GEO, and Performance Marketing from RedSan Digitals.</description>
     <language>en-in</language>
-    <lastBuildDate>Wed, 02 Dec 2026 03:15:00 +0530</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 18:45:00 +0530</lastBuildDate>
     <atom:link href="https://redsan.in/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://redsan.in/assets/redsan_logo.png</url>
       <title>RedSan Digitals</title>
       <link>https://redsan.in/</link>
     </image>
+    <item>
+      <title><![CDATA[Why More Tries Beat More Talent: Lessons From Lost Clients]]></title>
+      <link>https://redsan.in/blog/why-more-tries-beat-talent/</link>
+      <guid isPermaLink="true">https://redsan.in/blog/why-more-tries-beat-talent/</guid>
+      <description><![CDATA[A founder on losing clients, the few who stayed, and why more tries matter more than talent for students, freelancers and first-time founders.]]></description>
+      <category>Insights</category>
+      <pubDate>Wed, 02 Dec 2026 18:45:00 +0530</pubDate>
+      <enclosure url="https://redsan.in/assets/why-more-tries-beat-talent-redsan.webp" type="image/webp" length="125636" />
+    </item>
     <item>
       <title><![CDATA[How to Get Clients: 5 Ways With the COARP Framework]]></title>
       <link>https://redsan.in/blog/how-to-get-clients-coarp-framework/</link>
