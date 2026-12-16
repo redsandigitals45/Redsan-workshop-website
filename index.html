@@ -2109,6 +2109,104 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* ===== BLOG SPEC CARDS (reused motif) ===== */
   .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
   @media (max-width:900px){.blog-grid{grid-template-columns:1fr;}}
+  .udaan-stage-banner {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 0;
+    margin-bottom: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    overflow: hidden;
+    background: rgba(18, 18, 22, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    color: #F8F8F8;
+    text-decoration: none;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .udaan-stage-banner:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 42px rgba(240, 0, 0, 0.22);
+    border-color: rgba(240, 0, 0, 0.5);
+  }
+  .udaan-stage-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #111111;
+    overflow: hidden;
+  }
+  .udaan-stage-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    opacity: 0;
+    animation: udaanBannerCycle 12s infinite ease-in-out;
+    transition: transform .4s ease;
+  }
+  .udaan-stage-media img:nth-of-type(1) { animation-delay: -0.7s; }
+  .udaan-stage-media img:nth-of-type(2) { animation-delay: 3.3s; }
+  .udaan-stage-media img:nth-of-type(3) { animation-delay: 7.3s; }
+  @keyframes udaanBannerCycle {
+    0%        { opacity: 0; }
+    6%, 34%   { opacity: 1; }
+    40%, 100% { opacity: 0; }
+  }
+  .udaan-stage-banner:hover .udaan-stage-media img {
+    transform: scale(1.03);
+  }
+  .udaan-stage-body {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+  }
+  .udaan-stage-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #F00000;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+  }
+  .udaan-stage-body h3 {
+    font-family: var(--body);
+    font-size: clamp(20px, 2vw, 25px);
+    font-weight: 800;
+    line-height: 1.24;
+    color: #F8F8F8;
+    margin: 0;
+  }
+  .udaan-stage-body p {
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: #EEEEEE;
+    margin: 0;
+  }
+  .udaan-stage-cta {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #F00000;
+    margin-top: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  @media (max-width: 900px) {
+    .udaan-stage-banner {
+      grid-template-columns: 1fr;
+    }
+    .udaan-stage-body {
+      padding: 20px;
+    }
+  }
   .mag-card{
     border:1px solid rgba(255,255,255,0.12);border-radius:16px;overflow:hidden;
     display:block;background:rgba(18,18,22,0.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -9167,6 +9265,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="eyebrow">From the Blog</div>
       <h2>Guides, Case Studies &amp; Growth Insights</h2>
     </div>
+    <a href="/blog/udaan-2026-damn-school-ai-race/" class="udaan-stage-banner" aria-label="Read We Missed the IT Race. I Don't Intend to Miss the AI One.">
+      <div class="udaan-stage-media">
+        <span class="crosshair tl" style="z-index:2;"></span><span class="crosshair br" style="z-index:2;"></span>
+        <img src="/assets/udaan-2026-the-pitch.webp" alt="The Pitch: Building What's Next at UDAAN 2026, iTBI Uttaranchal University" width="1920" height="1080" loading="lazy" decoding="async">
+        <img src="/assets/udaan-2026-recognition.webp" alt="Recognised on Stage: Certificate of Participation at UDAAN 2026" width="1920" height="1080" loading="lazy" decoding="async">
+        <img src="/assets/udaan-2026-founder.webp" alt="Meet the Founder: Sankalp Reddy pitching live at UDAAN 2026" width="1920" height="1080" loading="lazy" decoding="async">
+        <span class="flair" style="z-index:2;">UDAAN 2026</span>
+      </div>
+      <div class="udaan-stage-body">
+        <div class="udaan-stage-tag">UDAAN 2026 · iTBI Uttaranchal University · 14-15 Dec 2026</div>
+        <h3>We Missed the IT Race. I Don't Intend to Miss the AI One.</h3>
+        <p>Sankalp Reddy pitched DAMN-school live to the judging panel at UDAAN 2026 in Dehradun, demonstrating practical AI workflows for video editing, website building, and multi-step business execution.</p>
+        <span class="udaan-stage-cta">Read the Full Dispatch →</span>
+      </div>
+    </a>
     <div class="blog-grid">
       <a href="/blog/why-more-tries-beat-talent/" class="mag-card">
         <div class="mag-cover"><span class="crosshair tl" style="z-index:2;"></span><span class="crosshair br" style="z-index:2;"></span><img src="/assets/why-more-tries-beat-talent-redsan.webp" alt="Why More Tries Beat More Talent: Lessons From Lost Clients" width="1536" height="1024" loading="lazy" decoding="async"><span class="flair" style="z-index:2;">Insights</span></div>
@@ -9676,6 +9789,15 @@ const reelModalClose = document.getElementById('closeRahReelModal');
 /* ---- Hero latest blogs in sets of 3 cards (ordered newest first) ---- */
 const HERO_BLOG_ITEMS = [
   {
+    href: '/blog/udaan-2026-damn-school-ai-race/',
+    img: 'assets/udaan-2026-the-pitch.webp',
+    alt: "The Pitch: Building What's Next - Sankalp Reddy at UDAAN 2026",
+    flair: 'Insights',
+    tag: 'Insights · UDAAN 2026 · DAMN-school',
+    title: "We Missed the IT Race. I Don't Intend to Miss the AI One.",
+    desc: 'Pitching DAMN-school at UDAAN 2026 (iTBI, Uttaranchal University): live AI workflows and why Dehradun can lead from day one.'
+  },
+  {
     href: '/blog/why-more-tries-beat-talent/',
     img: 'assets/why-more-tries-beat-talent-redsan.webp',
     alt: 'Why More Tries Beat More Talent: Lessons From Lost Clients',
@@ -9773,15 +9895,6 @@ const HERO_BLOG_ITEMS = [
     tag: 'Insights · Agency Credentials',
     title: "Before Redsan: The International Client Track Record Behind Our Founder's Experience",
     desc: 'Before founding Redsan Digitals, Sankalp Reddy managed social media, creative production, and digital PR for clients across Texas and London.'
-  },
-  {
-    href: '/blog/google-ads-vs-meta-ads/',
-    img: 'assets/google-ads-vs-meta-ads-paid-advertising-2026-redsan.webp',
-    alt: 'Google Ads vs Meta Ads: Which Is Right for Your Business in 2026?',
-    flair: 'Guide',
-    tag: 'Guide · Performance Marketing',
-    title: 'Google Ads vs Meta Ads: Which Is Right for Your Business in 2026?',
-    desc: 'Real campaign numbers in INR, real client outcomes, and a diagnostic questionnaire to help business owners pick the right paid ad channel.'
   }
 ];
 const HERO_SET_SIZE = 3;

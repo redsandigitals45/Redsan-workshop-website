@@ -5,13 +5,22 @@
     <link>https://redsan.in/blog/</link>
     <description>Actionable teardowns, verified client playbooks, and strategic perspectives on Web Engineering, SEO, GEO, and Performance Marketing from RedSan Digitals.</description>
     <language>en-in</language>
-    <lastBuildDate>Wed, 02 Dec 2026 18:45:00 +0530</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 23:55:00 +0530</lastBuildDate>
     <atom:link href="https://redsan.in/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://redsan.in/assets/redsan_logo.png</url>
       <title>RedSan Digitals</title>
       <link>https://redsan.in/</link>
     </image>
+    <item>
+      <title><![CDATA[We Missed the IT Race. I Don't Intend to Miss the AI One.]]></title>
+      <link>https://redsan.in/blog/udaan-2026-damn-school-ai-race/</link>
+      <guid isPermaLink="true">https://redsan.in/blog/udaan-2026-damn-school-ai-race/</guid>
+      <description><![CDATA[Pitching DAMN-school at UDAAN 2026 (iTBI, Uttaranchal University, Dehradun): demonstrating live AI workflows and why Dehradun can lead in the AI race from day one.]]></description>
+      <category>Insights</category>
+      <pubDate>Wed, 16 Dec 2026 23:55:00 +0530</pubDate>
+      <enclosure url="https://redsan.in/assets/udaan-2026-the-pitch.webp" type="image/webp" length="107760" />
+    </item>
     <item>
       <title><![CDATA[Why More Tries Beat More Talent: Lessons From Lost Clients]]></title>
       <link>https://redsan.in/blog/why-more-tries-beat-talent/</link>

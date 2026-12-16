@@ -191,9 +191,31 @@
        ==================================================================== -->
   <url>
     <loc>https://redsan.in/blog/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://redsan.in/blog/udaan-2026-damn-school-ai-race/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://redsan.in/assets/udaan-2026-the-pitch.webp</image:loc>
+      <image:title>The Pitch: Building What's Next | UDAAN 2026</image:title>
+      <image:caption>Sankalp Reddy pitching DAMN-school live at UDAAN 2026, iTBI Uttaranchal University, Dehradun.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://redsan.in/assets/udaan-2026-recognition.webp</image:loc>
+      <image:title>Recognised on Stage | UDAAN 2026</image:title>
+      <image:caption>Certificate of Participation presented on stage at UDAAN 2026 startup showcase.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://redsan.in/assets/udaan-2026-founder.webp</image:loc>
+      <image:title>Meet the Founder | UDAAN 2026</image:title>
+      <image:caption>Sankalp Reddy presenting RedSan Digitals and DAMN-school at iTBI incubator.</image:caption>
+    </image:image>
   </url>
 
   <url>
