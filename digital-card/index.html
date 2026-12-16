@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>RedSan Digitals - Digital Card</title>
+<meta name="description" content="RedSan Digitals Pvt. Ltd. - ISO 9001:2015 certified full-stack growth agency building AI web systems, SEO/AEO/GEO, performance marketing, and DAMN-school." />
+<meta name="theme-color" content="#000000" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="canonical" href="https://redsan.in/digital-card/" />
+<meta property="og:title" content="RedSan Digitals - Digital Card" />
+<meta property="og:description" content="Growth isn't luck. It's engineering. Connect with RedSan Digitals Pvt. Ltd." />
+<meta property="og:image" content="https://redsan.in/assets/favicon-192x192.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192x192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #000000;
+    --surface: rgba(14, 14, 18, 0.72);
+    --surface-solid: #0e0e12;
+    --border: rgba(255, 255, 255, 0.14);
+    --border-soft: rgba(255, 255, 255, 0.09);
+    --text: #F8F8F8;
+    --text-2: #EEEEEE;
+    --text-3: rgba(238, 238, 238, 0.64);
+    --primary: #F00000;
+    --primary-dark: #CC0000;
+    --primary-soft: rgba(240, 0, 0, 0.14);
+    --cta: linear-gradient(135deg, #F00000 0%, #CC0000 100%);
+    --body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --heading: 'Plus Jakarta Sans', 'Manrope', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #000000; }
+  body {
+    min-height: 100dvh;
+    background: #000000;
+    color: var(--text);
+    font-family: var(--body);
+    font-weight: 400;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    justify-content: center;
+    padding: 32px 16px 40px;
+    overflow-x: hidden;
+    position: relative;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .red { color: var(--primary); }
+
+  /* Website-aligned Fixed Three.js Space Background Canvas */
+  #space-bg-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+  }
+
+  /* Fallback/print space star-dust ambient layer */
+  .space-ambient {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 65% 40% at 50% 0%, rgba(240, 0, 0, 0.08), transparent 70%),
+      radial-gradient(ellipse 75% 45% at 50% 100%, rgba(240, 0, 0, 0.12), transparent 70%);
+  }
+
+  /* ---------- CARD (Website cosmic dark-glass container) ---------- */
+  .card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    background: rgba(6, 6, 9, 0.72);
+    background-image:
+      radial-gradient(1.2px 1.2px at 14% 24%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+      radial-gradient(1px 1px at 84% 18%, rgba(240, 0, 0, 0.75) 50%, transparent 100%),
+      radial-gradient(1.1px 1.1px at 28% 42%, rgba(166, 184, 232, 0.5) 50%, transparent 100%),
+      radial-gradient(1px 1px at 72% 48%, rgba(255, 255, 255, 0.45) 50%, transparent 100%),
+      radial-gradient(1.2px 1.2px at 18% 66%, rgba(240, 0, 0, 0.6) 50%, transparent 100%),
+      radial-gradient(1px 1px at 88% 72%, rgba(255, 255, 255, 0.5) 50%, transparent 100%),
+      radial-gradient(1.2px 1.2px at 42% 84%, rgba(166, 184, 232, 0.45) 50%, transparent 100%),
+      radial-gradient(1px 1px at 66% 91%, rgba(255, 255, 255, 0.45) 50%, transparent 100%),
+      radial-gradient(ellipse 90% 45% at 50% 100%, rgba(240, 0, 0, 0.1), transparent 72%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 60px rgba(240, 0, 0, 0.1);
+    animation: rise .7s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Reticle Crosshairs (RedSan website motif) */
+  .crosshair {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .crosshair.tl { top: 10px; left: 10px; border-top: 2px solid var(--primary); border-left: 2px solid var(--primary); }
+  .crosshair.br { bottom: 10px; right: 10px; border-bottom: 2px solid var(--primary); border-right: 2px solid var(--primary); }
+
+  /* DAMN-SCHOOL Banner Behind Logo at Top */
+  .banner {
+    position: relative;
+    height: 196px;
+    overflow: hidden;
+    background: #060608;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .banner-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    opacity: 0.72;
+    filter: contrast(1.06) saturate(1.1);
+    display: block;
+  }
+  .banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 82%, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.25) 45%, rgba(0, 0, 0, 0.58) 100%),
+      linear-gradient(180deg, rgba(6, 6, 9, 0.48) 0%, rgba(6, 6, 9, 0.18) 45%, rgba(6, 6, 9, 0.92) 100%);
+    pointer-events: none;
+  }
+
+  .chip {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 3;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text);
+    background: rgba(6, 6, 9, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 6px 12px;
+    border-radius: 10px;
+  }
+  .chip i {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 8px var(--primary);
+    margin-right: 7px;
+    vertical-align: 1px;
+  }
+  .icon-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(6, 6, 9, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: .2s;
+  }
+  .icon-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+  .icon-btn svg { width: 16px; height: 16px; stroke: #F8F8F8; fill: none; stroke-width: 1.8; }
+
+  /* identity */
+  .identity { position: relative; z-index: 3; text-align: center; padding: 0 24px; margin-top: -46px; }
+  .mark {
+    width: 92px;
+    height: 92px;
+    margin: 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: #CC0000;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 0 6px rgba(6, 6, 9, 0.94), 0 0 42px rgba(240, 0, 0, 0.55);
+  }
+  .mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.16);
+    display: block;
+  }
+  .wordmark-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 18px auto 10px;
+  }
+  .wordmark {
+    display: block;
+    width: 196px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.7);
+  }
+  .tagline {
+    font-family: var(--heading);
+    font-size: 16px;
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+  .company {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-3);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-top: 5px;
+  }
+
+  /* actions */
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 20px 22px 4px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    transition: transform .15s, box-shadow .2s, border-color .2s, background .2s;
+  }
+  .btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; flex: none; }
+  .btn:active { transform: scale(.98); }
+  .btn-cta { background: var(--cta); color: #F8F8F8; box-shadow: 0 8px 24px rgba(240, 0, 0, 0.3); }
+  .btn-cta:hover { box-shadow: 0 0 28px rgba(240, 0, 0, 0.55); }
+  .btn-outline { background: rgba(18, 18, 22, 0.72); border-color: rgba(240, 0, 0, 0.45); color: #F8F8F8; }
+  .btn-outline:hover { border-color: var(--primary); background: var(--primary-soft); }
+  .btn-save {
+    grid-column: 1 / -1;
+    background: rgba(255, 255, 255, 0.03);
+    border-color: var(--border);
+    color: var(--text-2);
+    font-weight: 600;
+    height: 42px;
+  }
+  .btn-save:hover { color: #F8F8F8; border-color: var(--primary); background: var(--primary-soft); }
+
+  /* sections */
+  .section { padding: 20px 22px 0; }
+  .label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+  .about {
+    position: relative;
+    background: rgba(14, 14, 18, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 20px;
+  }
+  .about h2 {
+    font-family: var(--heading);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.22;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .about p { font-size: 13.5px; color: var(--text-2); line-height: 1.58; }
+  .about p + p { margin-top: 10px; }
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .pillar {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 10px;
+    background: rgba(6, 6, 9, 0.72);
+  }
+  .pillar b {
+    display: block;
+    font-family: var(--heading);
+    font-size: 16px;
+    font-weight: 800;
+    color: #F8F8F8;
+    letter-spacing: -.01em;
+  }
+  .pillar span {
+    display: block;
+    font-size: 10.5px;
+    color: var(--text-3);
+    line-height: 1.35;
+    margin-top: 3px;
+  }
+
+  /* channels */
+  .channels { display: flex; flex-direction: column; gap: 8px; }
+  .ch {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 14px;
+    border: 1px solid var(--border-soft);
+    background: rgba(14, 14, 18, 0.65);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 14px;
+    transition: border-color .2s, transform .2s, background .2s;
+  }
+  .ch:hover {
+    border-color: rgba(240, 0, 0, 0.45);
+    background: rgba(20, 20, 26, 0.82);
+    transform: translateX(3px);
+  }
+  .ch .ico {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba(6, 6, 9, 0.85);
+    border: 1px solid var(--border);
+    flex: none;
+    transition: .2s;
+  }
+  .ch .ico svg { width: 18px; height: 18px; fill: #F8F8F8; transition: .2s; }
+  .ch .ico svg.stroke-ico { fill: none; stroke: #F8F8F8; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ch:hover .ico { border-color: var(--primary); background: var(--primary-soft); }
+  .ch .txt { flex: 1; min-width: 0; }
+  .ch .txt b { display: block; font-size: 14.5px; font-weight: 700; color: #F8F8F8; }
+  .ch .txt span {
+    display: block;
+    font-size: 12.5px;
+    color: var(--text-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ch .go {
+    width: 17px;
+    height: 17px;
+    stroke: var(--text-3);
+    fill: none;
+    stroke-width: 1.8;
+    transition: .2s;
+    flex: none;
+  }
+  .ch:hover .go { stroke: var(--primary); transform: translate(2px, -2px); }
+
+  /* footer */
+  .foot {
+    text-align: center;
+    padding: 24px 22px 24px;
+    margin-top: 22px;
+    border-top: 1px solid var(--border-soft);
+    background: rgba(6, 6, 9, 0.85);
+  }
+  .foot .t { font-size: 14.5px; color: var(--text-2); font-weight: 600; }
+  .foot .site {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--primary);
+  }
+  .foot .site:hover { text-decoration: underline; }
+  .foot .c { font-size: 11.5px; color: var(--text-3); margin-top: 10px; }
+
+  /* toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translate(-50%, 20px);
+    opacity: 0;
+    z-index: 10;
+    background: #141418;
+    border: 1px solid rgba(240, 0, 0, 0.45);
+    color: #F8F8F8;
+    font-size: 13.5px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .65);
+    transition: .3s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+  @media (max-width: 340px) {
+    .actions { grid-template-columns: 1fr; }
+    .pillars { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  /* Print to single-page mobile PDF matching website background */
+  @page {
+    size: 460px 1560px;
+    margin: 0;
+  }
+  @media print {
+    html, body {
+      width: 460px;
+      min-height: 0 !important;
+      height: auto !important;
+      padding: 10px 10px 0 !important;
+      display: block !important;
+      overflow: hidden !important;
+      background: #000000 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .toast { display: none !important; }
+    .card {
+      width: 440px;
+      max-width: 440px;
+      margin: 0 auto !important;
+      box-shadow: none !important;
+      animation: none !important;
+      break-inside: avoid;
+      background-color: #060609 !important;
+    }
+  }
+</style>
+</head>
+<body>
+<canvas id="space-bg-canvas" aria-hidden="true"></canvas>
+<div class="space-ambient" aria-hidden="true"></div>
+
+<main class="card">
+  <!-- DAMN-SCHOOL Banner Behind Logo -->
+  <div class="banner" aria-hidden="false">
+    <img class="banner-bg" src="../assets/damn-school-hero-banner.webp" alt="DAMN-school Workshop Banner" width="1024" height="438" decoding="async" />
+    <span class="chip"><i></i>Digital Card</span>
+    <button class="icon-btn" id="shareBtn" type="button" aria-label="Share this card">
+      <svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+    </button>
+  </div>
+
+  <!-- identity -->
+  <header class="identity">
+    <div class="mark"><img src="../assets/favicon-192x192.png" alt="RedSan Digitals emblem" width="92" height="92" decoding="async" /></div>
+    <div class="wordmark-wrap">
+      <img class="wordmark" src="../assets/redsan_logo.webp" alt="RedSan Digitals Pvt. Ltd." width="196" height="46" decoding="async" />
+    </div>
+    <p class="tagline">Growth isn't luck. It's engineering.</p>
+    <p class="company">RedSan Digitals Pvt. Ltd. · India</p>
+  </header>
+
+  <!-- primary actions -->
+  <nav class="actions" aria-label="Primary actions">
+    <a class="btn btn-cta" href="https://redsan.in/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Website
+    </a>
+    <a class="btn btn-outline" href="https://redsan.in/contact/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="m4 6 8 7 8-7"/></svg>Contact Us
+    </a>
+    <a class="btn btn-save" id="saveBtn" href="https://redsan.in/assets/RedSan-Digitals.vcf">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg>Save to contacts
+    </a>
+  </nav>
+
+  <!-- about -->
+  <section class="section" aria-labelledby="aboutH">
+    <div class="label">About</div>
+    <div class="about">
+      <span class="crosshair tl"></span><span class="crosshair br"></span>
+      <h2 id="aboutH">We <span class="red">mine attention</span> into revenue.</h2>
+      <p>RedSan Digitals Pvt. Ltd. is an ISO 9001:2015 certified full-stack growth agency founded in 2019 in Dehradun, engineering digital infrastructure and scalable acquisition systems for brands across India, the US, and the UK.</p>
+      <p>From AI web development, SEO, AEO, and GEO to Meta Ads, Google Ads, and automated MarTech funnels, every engagement is built for measurable growth. We also operate DAMN-school, a hands-on education platform for practical AI and marketing execution.</p>
+      <div class="pillars">
+        <div class="pillar"><b>2019</b><span>Founded in Dehradun</span></div>
+        <div class="pillar"><b>ISO 9001</b><span>Certified Operations</span></div>
+        <div class="pillar"><b>Full-Stack</b><span>AI, SEO &amp; Paid Ads</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- channels -->
+  <section class="section" aria-labelledby="chH">
+    <div class="label" id="chH">Connect &amp; Official Channels</div>
+    <div class="channels">
+      <a class="ch" href="https://wa.me/919664365954" target="_blank" rel="noopener">
+        <span class="ico"><svg class="stroke-ico" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.5-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>
+        <span class="txt"><b>WhatsApp</b><span>+91 96643 65954 · Direct Growth Desk</span></span>
+        <svg class="go" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="ch" href="mailto:redsandigitals@gmail.com">
+        <span class="ico"><svg class="stroke-ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <span class="txt"><b>Email</b><span>redsandigitals@gmail.com</span></span>
+        <svg class="go" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="ch" href="https://www.linkedin.com/company/redsan-digitals" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></span>
+        <span class="txt"><b>LinkedIn</b><span>RedSan Digitals Pvt. Ltd.</span></span>
+        <svg class="go" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="ch" href="https://www.instagram.com/buildwithsankalp/" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21.9 8c-.1-1.6-.4-3-1.6-4.2S17.6 2.2 16 2.1C14.4 2 9.6 2 8 2.1 6.4 2.2 5 2.5 3.8 3.7S2.2 6.4 2.1 8C2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8Zm-2.1 9.7a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.3 3.3 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7a3.3 3.3 0 0 1 1.8-1.8c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7Z"/></svg></span>
+        <span class="txt"><b>Instagram</b><span>@buildwithsankalp</span></span>
+        <svg class="go" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="ch" href="https://redsan.in/damn-school/" target="_blank" rel="noopener">
+        <span class="ico"><svg class="stroke-ico" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/></svg></span>
+        <span class="txt"><b>DAMN-school Workshop</b><span>redsan.in/damn-school · Live AI &amp; MarTech</span></span>
+        <svg class="go" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="t">Attention, Mined.</div>
+    <a class="site" href="https://redsan.in/" target="_blank" rel="noopener">www.redsan.in ↗</a>
+    <div class="c">© 2026 RedSan Digitals Pvt. Ltd.</div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../assets/space-bg.js"></script>
+<script>
+const toast = msg => {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove("show"), 2200);
+};
+
+/* Share: native sheet on phones, copy link elsewhere */
+document.getElementById("shareBtn").addEventListener("click", async () => {
+  const data = {
+    title: "RedSan Digitals - Digital Card",
+    text: "Growth isn't luck. It's engineering. Connect with RedSan Digitals Pvt. Ltd.",
+    url: location.href
+  };
+  try {
+    if (navigator.share) { await navigator.share(data); return; }
+    await navigator.clipboard.writeText(location.href);
+    toast("Link copied to clipboard");
+  } catch (e) {
+    if (e.name !== "AbortError") toast("Couldn't share: copy the URL from the address bar");
+  }
+});
+
+/* Save contact as vCard (iOS native sheet + Android/Desktop download + file:// fallback) */
+document.getElementById("saveBtn").addEventListener("click", (e) => {
+  e.preventDefault();
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  if (location.protocol !== "file:") {
+    const vcfUrl = "../assets/RedSan-Digitals.vcf";
+    if (isIOS) {
+      window.location.href = vcfUrl;
+      toast("Opening Apple Contacts card...");
+      return;
+    }
+    const a = document.createElement("a");
+    a.href = vcfUrl;
+    a.download = "RedSan-Digitals.vcf";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast("Contact card downloaded - tap to add to Contacts");
+    return;
+  }
+
+  const vcf = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "N:Reddy;Sankalp;;;",
+    "FN:RedSan Digitals (Sankalp Reddy)",
+    "ORG:RedSan Digitals Pvt. Ltd.",
+    "TITLE:Founder & Full-Stack Growth Partner",
+    "TEL;TYPE=CELL,VOICE:+919664365954",
+    "EMAIL;TYPE=PREF,WORK,INTERNET:redsandigitals@gmail.com",
+    "ADR;TYPE=WORK:;;;Dehradun;Uttarakhand;;India",
+    "URL;TYPE=Website:https://redsan.in/",
+    "URL;TYPE=Workshop:https://redsan.in/damn-school/",
+    "item1.URL:https://wa.me/919664365954",
+    "item1.X-ABLabel:WhatsApp",
+    "item2.URL:https://www.instagram.com/buildwithsankalp/",
+    "item2.X-ABLabel:Instagram",
+    "item3.URL:https://www.linkedin.com/company/redsan-digitals",
+    "item3.X-ABLabel:LinkedIn",
+    "NOTE:ISO 9001:2015 Certified Full-Stack Growth Agency: AI Web Development, SEO, AEO, GEO, Meta & Google Ads, and DAMN-school.",
+    "END:VCARD"
+  ].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([vcf], { type: "text/vcard;charset=utf-8" }));
+  a.download = "RedSan-Digitals.vcf";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast("Contact card downloaded");
+});
+
+/* Start shared website space background */
+if (typeof initGlobalSpaceBg === "function") {
+  initGlobalSpaceBg();
+}
+</script>
+</body>
+</html>
