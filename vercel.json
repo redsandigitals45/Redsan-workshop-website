@@ -235,7 +235,7 @@
       "source": "/(.*)\\.vcf",
       "headers": [
         { "key": "Content-Type", "value": "text/vcard; charset=utf-8" },
-        { "key": "Content-Disposition", "value": "inline; filename=\"RedSan-Digitals.vcf\"" },
+        { "key": "Content-Disposition", "value": "attachment; filename=\"RedSan-Digitals.vcf\"" },
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=3600" }
       ]

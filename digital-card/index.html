@@ -35,7 +35,7 @@
     --mono: 'IBM Plex Mono', monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: #000000; }
+  html, body { background: #000000; width: 100%; max-width: 100%; overflow-x: hidden; }
   body {
     min-height: 100dvh;
     background: #000000;
@@ -44,10 +44,8 @@
     font-weight: 400;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
-    display: flex;
-    justify-content: center;
+    display: block;
     padding: 32px 16px 40px;
-    overflow-x: hidden;
     position: relative;
   }
   a { color: inherit; text-decoration: none; }
@@ -82,6 +80,8 @@
     z-index: 1;
     width: 100%;
     max-width: 440px;
+    margin: 0 auto;
+    min-width: 0;
     background: rgba(6, 6, 9, 0.72);
     background-image:
       radial-gradient(1.2px 1.2px at 14% 24%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
@@ -120,7 +120,8 @@
   /* DAMN-SCHOOL Banner Behind Logo at Top */
   .banner {
     position: relative;
-    height: 196px;
+    width: 100%;
+    aspect-ratio: 1024 / 438;
     overflow: hidden;
     background: #060608;
     border-bottom: 1px solid var(--border-soft);
@@ -130,9 +131,9 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center center;
-    opacity: 0.72;
+    opacity: 0.82;
     filter: contrast(1.06) saturate(1.1);
     display: block;
   }
@@ -440,6 +441,22 @@
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+  @media (max-width: 480px) {
+    body { padding: 14px 10px 24px; }
+    .card { border-radius: 18px; }
+    .chip { top: 8px; left: 8px; padding: 4px 9px; font-size: 9px; }
+    .icon-btn { top: 8px; right: 8px; width: 30px; height: 30px; }
+    .identity { margin-top: -30px; padding: 0 16px; }
+    .mark { width: 68px; height: 68px; box-shadow: 0 0 0 4px rgba(6, 6, 9, 0.94), 0 0 28px rgba(240, 0, 0, 0.55); }
+    .wordmark-wrap { margin: 12px auto 8px; }
+    .wordmark { width: 164px; }
+    .actions { padding: 18px 16px 4px; gap: 8px; }
+    .section { padding: 18px 16px 0; }
+    .about { padding: 18px 16px; }
+    .pillars { gap: 6px; }
+    .pillar { padding: 10px 8px; }
+    .pillar b { font-size: 14.5px; }
+  }
   @media (max-width: 340px) {
     .actions { grid-template-columns: 1fr; }
     .pillars { grid-template-columns: 1fr; }
@@ -599,58 +616,51 @@ document.getElementById("shareBtn").addEventListener("click", async () => {
   }
 });
 
-/* Save contact as vCard (iOS native sheet + Android/Desktop download + file:// fallback) */
-document.getElementById("saveBtn").addEventListener("click", (e) => {
-  e.preventDefault();
+/* Save contact as vCard (trusted native click for iOS & Android + file:// fallback) */
+(function () {
+  const saveBtn = document.getElementById("saveBtn");
+  if (!saveBtn) return;
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost";
 
   if (location.protocol !== "file:") {
-    const vcfUrl = "../assets/RedSan-Digitals.vcf";
-    if (isIOS) {
-      window.location.href = vcfUrl;
-      toast("Opening Apple Contacts card...");
-      return;
-    }
+    if (isLocal) saveBtn.href = "../assets/RedSan-Digitals.vcf";
+    if (!isIOS) saveBtn.setAttribute("download", "RedSan-Digitals.vcf");
+    saveBtn.addEventListener("click", () => {
+      toast(isIOS ? "Opening Apple Contacts card..." : "Opening contact card - tap to add to Contacts");
+    });
+    return;
+  }
+
+  saveBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    const vcf = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "N:Reddy;Sankalp;;;",
+      "FN:RedSan Digitals - Sankalp Reddy",
+      "ORG:RedSan Digitals Pvt. Ltd.",
+      "TITLE:Founder & Full-Stack Growth Partner",
+      "TEL;TYPE=CELL:+919664365954",
+      "EMAIL;TYPE=INTERNET:redsandigitals@gmail.com",
+      "ADR;TYPE=WORK:;;Dehradun;Dehradun;Uttarakhand;;India",
+      "URL:https://redsan.in/",
+      "URL:https://redsan.in/damn-school/",
+      "X-SOCIALPROFILE;type=linkedin:https://www.linkedin.com/company/redsan-digitals",
+      "X-SOCIALPROFILE;type=instagram:https://www.instagram.com/buildwithsankalp/",
+      "NOTE:WhatsApp: https://wa.me/919664365954 | Workshop: https://redsan.in/damn-school/ | ISO 9001:2015 Certified Full-Stack Growth Agency.",
+      "END:VCARD"
+    ].join("\r\n");
     const a = document.createElement("a");
-    a.href = vcfUrl;
+    a.href = URL.createObjectURL(new Blob([vcf], { type: "text/vcard;charset=utf-8" }));
     a.download = "RedSan-Digitals.vcf";
     document.body.appendChild(a);
     a.click();
     a.remove();
-    toast("Contact card downloaded - tap to add to Contacts");
-    return;
-  }
-
-  const vcf = [
-    "BEGIN:VCARD",
-    "VERSION:3.0",
-    "N:Reddy;Sankalp;;;",
-    "FN:RedSan Digitals (Sankalp Reddy)",
-    "ORG:RedSan Digitals Pvt. Ltd.",
-    "TITLE:Founder & Full-Stack Growth Partner",
-    "TEL;TYPE=CELL,VOICE:+919664365954",
-    "EMAIL;TYPE=PREF,WORK,INTERNET:redsandigitals@gmail.com",
-    "ADR;TYPE=WORK:;;;Dehradun;Uttarakhand;;India",
-    "URL;TYPE=Website:https://redsan.in/",
-    "URL;TYPE=Workshop:https://redsan.in/damn-school/",
-    "item1.URL:https://wa.me/919664365954",
-    "item1.X-ABLabel:WhatsApp",
-    "item2.URL:https://www.instagram.com/buildwithsankalp/",
-    "item2.X-ABLabel:Instagram",
-    "item3.URL:https://www.linkedin.com/company/redsan-digitals",
-    "item3.X-ABLabel:LinkedIn",
-    "NOTE:ISO 9001:2015 Certified Full-Stack Growth Agency: AI Web Development, SEO, AEO, GEO, Meta & Google Ads, and DAMN-school.",
-    "END:VCARD"
-  ].join("\r\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([vcf], { type: "text/vcard;charset=utf-8" }));
-  a.download = "RedSan-Digitals.vcf";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  toast("Contact card downloaded");
-});
+    toast("Contact card downloaded");
+  });
+})();
 
 /* Start shared website space background */
 if (typeof initGlobalSpaceBg === "function") {
